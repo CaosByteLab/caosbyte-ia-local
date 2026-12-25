@@ -1,0 +1,15 @@
+[Unit]
+Description=llama.cpp oficial (Vulkan) - router de modelos locales
+After=default.target
+
+[Service]
+# Modelos y sus ajustes: ~/.local/share/llama-models/modelos.ini
+ExecStart=%h/.local/llama.cpp/actual/llama-server \
+  --models-preset %h/.local/share/llama-models/modelos.ini \
+  --models-max 1 \
+  --host 127.0.0.1 --port 8085 --no-webui
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

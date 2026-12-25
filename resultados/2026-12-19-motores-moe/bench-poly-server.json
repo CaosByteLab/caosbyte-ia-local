@@ -1,0 +1,47 @@
+[
+ {
+  "prueba": "calentar",
+  "prompt_tokens": 17,
+  "tokens": 30,
+  "s_hasta_1er_token": 1.09,
+  "lectura_tok_s": 15.6,
+  "escritura_tok_s": 15.4,
+  "texto": "¡Hola! ¿En qué puedo ayudarte hoy?\n\n*(Si lo que querías era decir \"hazlo en una frase\", dime el tema"
+ },
+ {
+  "prueba": "explicar-1",
+  "prompt_tokens": 32,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.13,
+  "lectura_tok_s": 28.4,
+  "escritura_tok_s": 22.5,
+  "texto": "La fotosíntesis es el proceso bioquímico mediante el cual las plantas, algas y algunas bacterias transforman la energía luminosa del Sol en energía química utilizable, almacenada en moléculas orgánicas. Este fenómeno constituye uno de los pilares fundamentales de la vida en la Tierra, ya que no solo genera el alimento necesario para casi todos los organismos, sino que también produce el oxígeno que respiramos.\n\nEl proceso ocurre principalmente dentro de los cloroplastos de las células vegetales, en un pigmento llamado clorofila, responsable del color verde. Generalmente se divide en dos etapas: la fase luminosa (que depende de la luz) y el ciclo de Calvin (fase química o independiente). Durante la primera, la energía solar se capta y se convierte en energía química en forma de ATP y NADPH, liberando oxígeno como subproducto gracias a la división de moléculas de agua. En la segunda fase, utilizando esa energía, la planta fija el carbono del dióxido de carbono para sintetizar azúcares simples como la glucosa.\n\nLa ecuación general resume esta transformación: dióxido de carbono y agua más luz producen glucosa y oxígeno. Biologicamente, este mecanismo conecta a los organismos autotróficos con el resto de la cadena trófica y regula la composición atmosférica del planeta, actuando además como unsumidero crucial de carbono que ayuda"
+ },
+ {
+  "prueba": "explicar-2",
+  "prompt_tokens": 29,
+  "tokens": 300,
+  "s_hasta_1er_token": 0.95,
+  "lectura_tok_s": 30.4,
+  "escritura_tok_s": 18.6,
+  "texto": "Una vacuna es como un \"entrenamiento\" para tu sistema inmunológico. Funciona así:\n\nCuando te aplicas una vacuna, se introduce en tu cuerpo una versión debilitada o inactivada de un microbio (virus o bacteria), o partes de él. Estos componentes no te enferman, pero son reconocidos como \"invasores\" por tus defensas.\n\nTu sistema inmunitario responde creando **células memoria** y **anticuerpos**. Las células memoria son como soldaditos que guardan información sobre ese enemigo específico. Si en el futuro ese microbio real entra en tu cuerpo, las células memoria lo reconocen inmediatamente y lanzan un ataque rápido y poderoso, antes de que te enfermes gravemente.\n\nLos anticuerpos, por su parte, son proteínas que se pegan a los microbios para neutralizarlos o marcarlos para su destrucción. Es como poner etiquetas en los invasores para que tus defensas los eliminen más fácilmente.\n\nEl proceso toma tiempo: usualmente necesitas varias dosis (en diferentes fechas) para que tu cuerpo desarrollé una protección fuerte y duradera. Cada dosis refuerza tu \"entrenamiento\" inmunológico, como si fuera un gimnasio donde cada sesión te hace más fuerte sin exponerte al peligro real del patógeno.\n\nEn resumen, las vacunas engañan a tu sistema inmunitario para que practique la defensa sin el riesgo de una infección real, prepar"
+ },
+ {
+  "prueba": "codigo",
+  "prompt_tokens": 33,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.37,
+  "lectura_tok_s": 24.2,
+  "escritura_tok_s": 14.6,
+  "texto": "## Función para verificar si un número es primo\n\n```python\ndef es_primo(numero):\n    \"\"\"\n    Determina si un número entero es primo.\n    \n    Un número primo es aquel mayor que 1 que solo es divisible\n    entre 1 y sí mismo (no tiene otros divisores).\n    \n    Args:\n        numero (int): El número a verificar.\n    \n    Returns:\n        bool: True si el número es primo, False en caso contrario.\n    \"\"\"\n    # Los números menores o iguales a 1 no son primos por definición\n    if numero < 2:\n        return False\n    \n    # El 2 es el único primo par; cualquier otro par no es primo\n    if numero == 2:\n        return True\n    elif numero % 2 == 0:\n        return False\n    \n    # Solo probamos con impares hasta la raíz cuadrada de n,\n    # ya que si tiene un divisor mayor, su complemento sería menor.\n    for divisor in range(3, int(numero ** 0.5) + 1, 2):\n        if numero % divisor == 0:\n            return False\n    \n    return True\n\n\n# ─────────────── EJEMPLOS DE USO ───────────────\n\n# Ejemplo 1: un número primo clásico\nprint(es_primo(7))      # Salida: True  (solo divisible entre"
+ },
+ {
+  "prueba": "leer-doc",
+  "prompt_tokens": 2420,
+  "tokens": 120,
+  "s_hasta_1er_token": 30.96,
+  "lectura_tok_s": 78.2,
+  "escritura_tok_s": 11.9,
+  "texto": "Este texto es un registro de pruebas (changelog) sobre un setup de IA local con llama.cpp en una PC con i5-9400 y RX 5700 XT, donde se documenta qué modelos se probaron, los números medidos y las decisiones tomadas. La evolución va desde Ollama hasta llama.cpp oficial (que pasó de ~6-14 tok/s a ~500 tok/s), luego compara varios modelos con la prueba de la serpiente y termina eligiendo Qwen4 35B-A3B con parche Heretic cal"
+ }
+]

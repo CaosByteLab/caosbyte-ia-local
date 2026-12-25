@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #282c34;
+            flex-direction: column;
+            font-family: sans-serif;
+            color: white;
+        }
+        canvas {
+            border: 5px solid #61dafb;
+            background-color: #1e272e;
+        }
+        #score {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        #game-over-screen {
+            display: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        #game-over-screen button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="score">Puntuación: 0</div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div id="game-over-screen">
+        <h2>¡Game Over!</h2>
+        <p id="final-score"></p>
+        <p>Presiona ESPACIO para reiniciar o cierra la ventana.</p>
+        <button onclick="restartGame()">Reiniciar</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreDisplay = document.getElementById('final-score');
+
+        // Configuración del juego
+        const TILE_SIZE = 20;
+        const TILE_COUNT = canvas.width / TILE_SIZE;
+        const INITIAL_SPEED = 150; // Milisegundos para el intervalo de movimiento
+        
+        // Estado del juego
+        let snake;
+        let food;
+        let dx = TILE_SIZE; // Dirección inicial: derecha
+        let dy = 0;
+        let score = 0;
+        let gameLoop;
+        let isGameOver = false;
+        let speed = INITIAL_SPEED;
+
+        // Inicialización del juego
+        function initializeGame() {
+            // Serpiente inicial: 3 segmentos
+            snake = [{ x: 3 * TILE_SIZE, y: 10 * TILE_SIZE }, { x: 2 * TILE_SIZE, y: 10 * TILE_SIZE }, { x: 1 * TILE_SIZE, y: 10 * TILE_SIZE }];
+            dx = TILE_SIZE;
+            dy = 0;
+            score = 0;
+            speed = INITIAL_SPEED;
+            isGameOver = false;
+            scoreDisplay.textContent = `Puntuación: 0`;
+            gameOverScreen.style.display = 'none';
+            
+            // Generar comida
+            generateFood();
+            
+            // Iniciar el bucle del juego
+            if (gameLoop) clearInterval(gameLoop);
+            gameLoop = setInterval(gameTick, speed);
+            draw(); // Dibujar el estado inicial
+        }
+
+        // Generar comida en una posición aleatoria válida
+        function generateFood() {
+            let newFoodPosition;
+            do {
+                newFoodPosition = {
+                    x: Math.floor(Math.random() * TILE_COUNT) * TILE_SIZE,
+                    y: Math.floor(Math.random() * TILE_COUNT) * TILE_SIZE
+                };
+            } while (isSnakeCollision(newFoodPosition)); // Asegurar que la comida no esté en la serpiente
+            food = newFoodPosition;
+        }
+
+        // Comprobar si una posición está ocupada por la serpiente
+        function isSnakeCollision(pos) {
+            return snake.some(segment => segment.x === pos.x && segment.y === pos.y);
+        }
+
+        // Dibujar todos los elementos del juego
+        function draw() {
+            // Limpiar canvas
+            ctx.fillStyle = '#1e272e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar comida (rojo)
+            ctx.fillStyle = 'red';
+            ctx.fillRect(food.x, food.y, TILE_SIZE, TILE_SIZE);
+
+            // Dibujar serpiente (verde/cian)
+            ctx.fillStyle = '#61dafb';
+            snake.forEach((segment, index) => {
+                // El segmento cabeza es un poco más visible
+                ctx.fillRect(segment.x, segment.y, TILE_SIZE, TILE_SIZE);
+                // Borde para mejor definición
+                ctx.strokeStyle = '#1e272e';
+                ctx.strokeRect(segment.x, segment.y, TILE_SIZE, TILE_SIZE);
+            });
+        }
+
+        // Lógica principal del juego
+        function gameTick() {
+            if (isGameOver) return;
+
+            // 1. Crear la nueva cabeza
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+            // 2. Añadir la nueva cabeza al inicio
+            snake.unshift(head);
+
+            // 3. Comprobar colisiones
+            if (checkCollisions()) {
+                isGameOver = true;
+                clearInterval(gameLoop);
+                showGameOver();
+                return;
+            }
+
+            // 4. Comprobar si comió
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                scoreDisplay.textContent = `Puntuación: ${score}`;
+                // No eliminamos la cola, por lo que la serpiente crece
+                speed = Math.max(50, speed - 15); // Acelerar, mínimo 50ms
+                generateFood();
+            } else {
+                // Si no comió, eliminamos la cola para mantener el tamaño
+                snake.pop();
+            }
+
+            // 5. Dibujar el nuevo estado
+            draw();
+        }
+
+        // Comprobar colisiones con paredes o consigo misma
+        function checkCollisions() {
+            const head = snake[0];
+
+            // Colisión con paredes
+            const hitWall = head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height;
+
+            // Colisión consigo misma (empezando desde el segundo segmento)
+            const hitSelf = snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y);
+
+            return hitWall || hitSelf;
+        }
+
+        // Mostrar pantalla de Game Over
+        function showGameOver() {
+            finalScoreDisplay.textContent = `Tu puntuación final es: ${score}`;
+            gameOverScreen.style.display = 'block';
+        }
+
+        // Manejo de entradas del teclado
+        document.addEventListener('keydown', e => {
+            // Prevenir movimiento doble (ej: si va a la derecha, el siguiente no puede ser izquierda)
+            switch (e.key) {
+                case 'ArrowUp':
+                case 'w':
+                    if (dy === 0) { dx = 0; dy = -TILE_SIZE; }
+                    break;
+                case 'ArrowDown':
+                case 's':
+                    if (dy === 0) { dx = 0; dy = TILE_SIZE; }
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                    if (dx === 0) { dx = -TILE_SIZE; dy = 0; }
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                    if (dx === 0) { dx = TILE_SIZE; dy = 0; }
+                    break;
+                case ' ': // Espacio para reiniciar
+                    if (isGameOver) {
+                        initializeGame();
+                    }
+                    break;
+            }
+        });
+
+        // Función para reiniciar el juego (llamada por el botón)
+        window.restartGame = function() {
+            initializeGame();
+        }
+
+        // Iniciar el juego al cargar la página
+        initializeGame();
+    </script>
+</body>
+</html>

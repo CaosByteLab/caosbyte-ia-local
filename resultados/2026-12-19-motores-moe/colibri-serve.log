@@ -1,0 +1,90 @@
+[vigilante] reinicios de GPU hoy antes de empezar: 0. Ejecutando: ./coli serve --model /mnt/nuevovol/IA Local/motores/colibri-v2.4.0/modelos/qwen4-heretic-iq3.colibri --ctx 32768 --no-think --temp 0.7 --host 127.0.0.1 --port 8082
+[gateway] qwen38 engine, qwen4 chat template (from the checkpoint's chat_template.jinja)
+[qwen38] RAM plan: 256 expert cache slots/layer; --cap overrides
+[OMP] qwen38: hot-thread tuning, re-exec once (COLI_NO_OMP_TUNE=1 to skip)
+[env] OMP_PROC_BIND is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[env] OMP_PLACES is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[gguf] MTP head /mnt/nuevovol/IA Local/modelos-llm/qwen4-35b-a3b-heretic/mtp-Qwen4-35B-A3B-Heretic-Q4_K_M.gguf: 32 tensors
+[gguf] /mnt/nuevovol/IA Local/modelos-llm/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf: 1 file(s), 882 tensors, read in place (native ggml types, no conversion)
+== Qwen3.8-Flash-Next native text engine | cache=256/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /mnt/nuevovol/IA Local/motores/colibri-v2.4.0/modelos/qwen4-heretic-iq3.colibri/tokenizer.json
+[qwen38] native text weights: prefix=model, 40 layers, PLE=1, cache=256/layer, FP8=native, BF16=native (resident matrices 1.95 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 33.72 MiB resident; routed experts Q4_K from the snapshot (its own GGUF), cache 256 (Q38_MTP_CAP) x 1.95 MiB = 0.49 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.8562, hidden -0.3373, mixer 3.1807 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qwen38] trunk: 171 matrices int8 on the CPU (0.33 GiB, 0.65 GiB of BF16 released) in 0.2s; Q38_TRUNK_CPU_INT8=0 keeps BF16
+[qwen38 MTP] draft vocabulary: the lm_head has no int8 rows on the host, so the head scores the whole vocabulary (Q38_MTP_VOCAB=0 silences this)
+[qwen38] routed experts: GGUF IQ3_XXS/IQ3_XXS/IQ3_XXS (layer 0), 1.15 MiB per expert; cache 256/layer
+[VK] pipeline cache: ~/.cache/colibri/vk-pipelines/vk-1002-731f-06803002-4c4c9768d86de8521aedafb32c27c2ee.bin (new)
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] staged uploads: copied straight from host memory where its pages import (4 KiB pages; COLI_VK_UP_IMPORT=0 stages every copy)
+[VK] memory: staged uploads, resident data in device-local memory (type 0, 7936 MiB heap) copied from host staging memory (type 2) on a queue of its own (256 of 7936 MiB of device-local memory is host-visible)
+[VK] ready: AMD Radeon RX 5700 XT (RADV NAVI10), compute qfam 0, memtype 3, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096, staged uploads, subgroups of 64
+[VK] qwen38: device ready, dense matrices on the device (default)
+[VK] qwen38: dense chain on (a discrete GPU, beside the expert tier)
+[VK] qwen38 chain fit: free 7213531136 B, reserve 1073741824 B, fixed 609290496 B (the engine's 122751232 B, the pools' 486539264 B), tail 391467008 B, layers 34682624 43530496 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 34682624 34682624 34682624 25840384 B, matrices 30091312 38119480 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 30091312 30091312 30091312 23679532 B
+[VK] qwen38 chain: 40 of 40 layers on the device (1.22 GiB), 0 on the CPU (free 6.72 GiB, reserve 1.00 GiB)
+[qwen38] speculative decoding with the MTP head: off (the dense chain runs every layer on the device; Q38_MTP=1 drafts, the head's layer on the device too)
+[VK] chain: a frame ran 2000 ms on the device (3 ops, 0 of them attention; 0 copies, 0.0 MiB; COLI_VK_FRAME_MS 1500): the next frames smaller (level 1 of 6)
+[VK] chain: this driver does not hold a frame at an event the host sets while it runs (the probe: started 0, after 20 ms 0, at the end 2); the hybrid steps run on the timelines
+[VK] qwen38 chain: 40 of 40 layers placed: 1147562848 B of matrices on the device (the fit counted 1147562848 B for these layers), chain buffers 147575552 B, device memory held 1543503872 B
+[VK] qwen38 chain: 40 layers on the device (10 QSA), 646 matrices resident, 6.6 MiB of parameters
+[VK] chain: 37 pipelines made before the expert tier, in 2.8 s (COLI_VK_CHAIN_PREWARM=0: at first use)
+[VK] qwen38: dense weights on the device only (a discrete GPU with room for them: 0.43 of 3.97 GiB free; COLI_VK_DENSE_HOST=1 keeps the host copy)
+[VK] qwen38: 352 dense matrices on the device only, 435.6 MiB of host RAM given back; kept on the host: the embedding (its rows are gathered on the CPU), the vision tower, norms; RSS now 2.140 GiB
+[VK] tier qwen38: the GGUF experts' blocks go to the device as the file has them (IQ3_XXS gate/up, IQ3_XXS down; COLI_VK_GGUF_RAW=0: int8 per 32)
+[PREFIX] store: up to 4096 MiB of the prompts read, kept by content for any later request (blocks of 256 tokens; COLI_PREFIX_STORE=0 off)
+[VK] tier qwen38: on, AMD Radeon RX 5700 XT (RADV NAVI10), budget 2.63 GiB = 2270 experts of 1.1 MiB (fmt 118, down fmt 118; 1.06 GiB left for the dense chain's KV mirror and a prompt chunk; 275.8 MiB for a prompt chunk's host pool experts), device memory, own queue, up to 16 promotions per token, balanced against the CPU, streaming cold experts of prompt steps through 64 slots
+[VK] tier qwen38: host pool on, 10240 experts in 11.75 GiB of system RAM the device reads over PCIe (every expert of the model: the 7970 its memory leaves and a copy of its own, from which the routed ones move up, up to 32 a forward; COLI_VK_TIER_PROMOTE sets it, COLI_VK_TIER_HOST=0 off; 5.41 GiB of RAM left for the KV and state the engine allocates later)
+[VK] host pool: its blocks are the process's own pages, imported (cached for the CPU; COLI_VK_HOST_POOL_IMPORT=0 takes the driver's)
+[VK] tier qwen38: warm start, 10240 experts in 82.9s (0 from the history, 10240 more to fill the device: every expert of the model)
+resident weights loaded in 7.6s | RSS after load: 13.64 GB
+[gateway] input modalities: text (the engine loaded no vision tower; a picture gets a 400)
+OpenAI-compatible API listening on http://127.0.0.1:8082/v1
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] qwen38 chain: prompt chunks of up to 768 rows (748 KiB a row; 1.21 GiB free on the device or in RAM, half of it at most; COLI_VK_CHAIN_ROWS sets it, COLI_VK_CHAIN_ROWS_MAX caps it at 8192)
+[qwen38 spec gate] turn 1: T(1) 4554.9 ms, rows 2:1.01, rho 0.25, acceptance by position 0.67 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 1: 1.04 tokens/forward (28 forwards per 29 tokens) | acceptance 100.0% (1/1 drafts in 1 verifies) | gate on, 3 declined, 1 probes
+[VK] qwen38: 0 matmuls on the GPU (646 matrices resident, 1435.9 MiB; placed int8 170, bf16 142, f32 293)
+[VK] qwen38 chain: 30 forwards, 2630 frames (45891 ops, 19350 matmuls, 464 tiled GEMM), 11523.1 ms waiting for the device, 0.0 ms of routed experts on the host, 1200 layer steps with the routed experts in the frame (40 of them a prompt chunk's, 0 in the integer form), 1304.2 MiB on the device
+[VK] qwen38 chain: 40 prompt layer steps staged the host pool's experts (8.94 GiB copied over PCIe, 276 MiB of staging, the tier's room 276 MiB)
+[VK] qwen38 chain: between prompt chunks the staging held the host pool's hottest 240 experts (1 fills)
+[VK] qwen38 chain: the experts' table read whole 3 times, patched 28 times (1760 entries the tier changed)
+[VK] qwen38 chain: 1160 hybrid layer steps (frames A/B/C, by timelines), 4356 host pool pairs on the CPU in 1087.2 ms (937.2 us a step), 306.2 ms waiting for the device
+[VK] qwen38 chain: 0 prompts' host pool experts on the CPU, 1 staged (the measures: the staging 0.0 GB/s, 0.00 GB a chunk, 0.0 us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)
+[VK] tier qwen38 turn: device 18560 of 18560 routed experts (100.0%; this turn 18560 of 18560) | CPU RAM hits 0, disk loads 0 | resident 2206 (budget 2270, 2.51 GiB of 2.63 GiB, 11 blocks, frag 0.32) | uploads 11104 (12.45 GiB, 10240 warm), evictions 928, skipped 0 queue + 0 rate, failed 0 | device 0.0 ms, CPU share 0.0 ms, waited 0.0 ms (0% of device time hidden) | balance: device share 1.00, 0 rows handed to the CPU | in the dense chain: 18560 routed experts with no host step | exclusive: 0 RAM copies of device experts given up first | host pool: every expert (11.48 GiB of 11.75 GiB), 8034 read from it, 864 moved up to the device (928 residents gave way); of the chain's routed experts 33.7% in the device's memory, 45.2% of a decode step's
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[api] 2: the client left while the engine was generating; cancelling, the slot frees when the engine stops
+[api] 127.0.0.1 - request failed: colibri engine is shutting down
+[VK] qwen38: 0 matmuls on the GPU (646 matrices resident, 1435.9 MiB; placed int8 170, bf16 142, f32 293)
+[VK] qwen38 chain: 151 forwards, 12575 frames (230494 ops, 97395 matmuls, 928 tiled GEMM), 23637.9 ms waiting for the device, 0.0 ms of routed experts on the host, 6040 layer steps with the routed experts in the frame (80 of them a prompt chunk's, 0 in the integer form), 1452.5 MiB on the device
+[VK] qwen38 chain: 80 prompt layer steps staged the host pool's experts (17.88 GiB copied over PCIe, 276 MiB of staging, the tier's room 276 MiB)
+[VK] qwen38 chain: between prompt chunks the staging held the host pool's hottest 240 experts (2 fills)
+[VK] qwen38 chain: the experts' table read whole 6 times, patched 147 times (4962 entries the tier changed)
+[VK] qwen38 chain: 5960 hybrid layer steps (frames A/B/C, by timelines), 14614 host pool pairs on the CPU in 3659.7 ms (614.1 us a step), 625.1 ms waiting for the device
+[VK] qwen38 chain: 0 prompts' host pool experts on the CPU, 2 staged (the measures: the staging 0.0 GB/s, 0.00 GB a chunk, 0.0 us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)
+[VK] tier qwen38 turn: device 73600 of 73600 routed experts (100.0%; this turn 55040 of 55040) | CPU RAM hits 0, disk loads 0 | resident 2260 (budget 2270, 2.54 GiB of 2.63 GiB, 11 blocks, frag 0.07) | uploads 12766 (14.32 GiB, 10240 warm), evictions 2536, skipped 0 queue + 0 rate, failed 0 | device 0.0 ms, CPU share 0.0 ms, waited 0.0 ms (0% of device time hidden) | balance: device share 1.00, 0 rows handed to the CPU | in the dense chain: 73600 routed experts with no host step | exclusive: 0 RAM copies of device experts given up first | host pool: every expert (11.48 GiB of 11.75 GiB), 7980 read from it, 2526 moved up to the device (2536 residents gave way); of the chain's routed experts 58.6% in the device's memory, 68.5% of a decode step's
+[PREFIX] store: 2 lookups, 0 from the store (0 prompt tokens not read again); 0.0 MiB in 0 blocks and 0 checkpoints, 0 evicted
+[STATS] 73600 selections across 5938 distinct experts -> /mnt/nuevovol/IA Local/motores/colibri-v2.4.0/modelos/qwen4-heretic-iq3.colibri/.coli_usage
+[VK] memory at exit: weights 1435.9 MiB, expert tier 2607.1 MiB (peaks), KV mirror 0.0 MiB in memory type 0 (device-local, not host-visible); the dense chain's state in type 0 (device-local); 6951.9 MiB staged in 30110 copies (5466 submits), 4040.3 MiB of them straight from host memory in 14266 copies (0 not imported), 17 blocks zero-filled; resident data in host memory: 0.0 MiB
+[VK] qwen38: dense weights at exit: 352 matrices on the device only (435.6 MiB of host copies dropped), 0 read back from disk for the CPU (0.0 MiB); RSS 0.116 GiB

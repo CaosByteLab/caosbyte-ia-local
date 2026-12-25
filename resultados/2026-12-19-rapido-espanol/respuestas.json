@@ -1,0 +1,35 @@
+[
+ {
+  "pregunta": "Explícame paso a paso cómo funciona la fotosíntesis, para un estudiante de bachillerato. Máximo 5 pasos.",
+  "tokens": 382,
+  "segundos": 151.9,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# La fotosíntesis en 5 pasos\n\n**1. Captura de luz**\nLos pigmentos (principalmente la clorofila) de los cloroplastos absorben la luz solar. Esta energía luminosa es el \"combustible\" que impulsa todo el proceso. Sin luz, nada arranca.\n\n**2. Fase luminosa (dependiente de la luz)**\nCon la energía captada, se rompen moléculas de agua (H₂O) en los tilacoides del cloroplasto. Esto libera oxígeno (el O₂ que respiramos) y genera moléculas de energía química: **ATP** y **NADPH**.\n\n**3. Fijación del carbono (Ciclo de Calvin)**\nEn el estroma del cloroplasto, una enzima llamada **RuBisCO** captura CO₂ del aire y lo incorpora a moléculas orgánicas. No necesita luz directa, pero usa el ATP y NADPH producidos en el paso anterior.\n\n**4. Producción de glucosa**\nEl CO₂ fijado se transforma mediante reacciones bioquímicas en **glucosa** (un azúcar de 6 carbonos). Es la molécula energética que la planta almacena o utiliza para crecer.\n\n**5. Liberación de oxígeno**\nEl oxígeno generado en el paso 2 se libera al ambiente como subproducto. Dato clave: sin ese \"regalo\", los seres vivos no podríamos respirar.\n\n---\n\n**Resumen visual:**\n```\nLuz → H₂O se rompe → ATP + NADPH → CO₂ se fija → Glucosa + O₂\n```\n\n¿Quieres que profundice en alguna fase o te explique por qué la planta también respira?"
+ },
+ {
+  "pregunta": "Escribe un cuento corto, de unas 250 palabras, sobre una estudiante de Guayaquil que arma su propia IA en casa.",
+  "tokens": 376,
+  "segundos": 26.5,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# La chispa en el cable\n\nMarisol desconectó el ventilador de su cuarto y lo usó como disipador de calor. A las once de la noche, entre el zumbido del motor y el calor pegajoso de Guayaquil, sus dedos escribían código sobre un teclado gastado.\n\n—Otra vez te quedas hasta tarde con esa cosa —le dijo su mamá desde la cocina, donde olía el arroz con bollo.\n\n—No es \"esa cosa\", mami. Es mi proyecto.\n\nLlevaba tres semanas intentando que el programa reconociera la voz de su abuela a pesar de que esta hablaba con el acento costeño que Marisol apenas entendía a veces. Las librerías de internet no lo capturaban bien. Entonces Marisol pensó en algo simple: grabar videos de TikTok de su abuela contando chistes y grabbing those clips como datos de entrenamiento.\n\nA la una de la mañana, el ventilador soplaba y el programa por fin respondió: \"Hola, nieta bonita, ¿me traes un pedazo de bollo?\"\n\nMarisol se quedó mirando la pantalla con los ojos húmedos. Su abuela había muerto dos meses atrás, y ahora esa voz, imperfecta y llena de acento, vivía dentro de un programa casero hecho en un cuarto pequeño.\n\nAl día siguiente, en clase de informática, el profesor pidió a todos exponer un proyecto. Marisol compartió su pantalla, activó el programa y la voz de su abuela llenó el salón.\n\nNadie entendió lo que perdió esa tarde: una girl de Guayaquil acababa de demostrar que la inteligencia no necesitaba un laboratorio, solo unas ganas tercas y un pedazo de bollo."
+ },
+ {
+  "pregunta": "¿Qué diferencia hay entre la RAM y la VRAM? Explícalo con una comparación de la vida diaria y termina con un resumen de dos frases.",
+  "tokens": 391,
+  "segundos": 21.3,
+  "fin": "stop",
+  "caracteres_cjk": [
+   "专",
+   "专"
+  ],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# Diferencia entre RAM y VRAM\n\n## Comparación con la vida diaria\n\nImagina que estás cocinando en una cocina (tu computadora). La **RAM** sería como tu **encimera de cocina**: es el espacio donde colocas los ingredientes que estás usando activamente para preparar varias comidas a la vez. Cuanto más espaciosa sea tu encimera, más platos puedes preparar simultáneamente sin tener que ir a la alacena cada dos segundos. Cuando apagas la cocina (apagas la computadora), los ingredientes que quedaron sobre la encimera se guardan, pero lo que estabas cortando o mezclando se pierde como \"memoria temporal\" hasta que vuelvas a usarla.\n\nLa **VRAM**, por otro lado, sería como una **tabla de cortar专 exclusiva para presentar los platos**: es un espacio que está justo al lado de la estufa, diseñado específicamente para trabajar con los ingredientes que se van a servir visualmente (la imagen en pantalla). Es más pequeña que la encimera, pero está directamente conectada al \"plato\" (monitor), lo que permite que las imágenes se muestren sin retrasos. Si intentaras usar la encimera como tabla de cortar para todo, tendrías que mover todo el tiempo los ingredientes, haciendo todo más lento.\n\nEn resumen: la **RAM** es como la mesa de trabajo general de tu cocina donde preparas todo lo que estás usando en el momento, mientras que la **VRAM** es como una tabla de cortar专 dedicada exclusivamente a presentar los platos visualmente, permitiendo que los gráficos de tu pantalla se vean fluidos y sin retrasos. Ambas trabajan juntas, pero cada una cumple una función distinta: una gestiona la memoria de todo lo que tu sistema operativo y aplicaciones necesitan, y la otra se especializa únicamente en manejar los datos visuales que se muestran en tu monitor."
+ }
+]

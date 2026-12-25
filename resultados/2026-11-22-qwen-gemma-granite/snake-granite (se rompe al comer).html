@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #fff;
+        }
+        #ui {
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div id="ui">
+        <p id="score">Puntuación: 0</p>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const uiScore = document.getElementById('score');
+        const uiMessage = document.getElementById('message');
+
+        const gridSize = 20; // Tamaño de cada celda de la serpiente
+        const canvasSize = canvas.width;
+        const numCols = Math.floor(canvas.width / gridSize);
+        const numRows = Math.floor(canvas.height / gridSize);
+
+        let snake = [{ x: numCols / 2, y: numRows / 2 }]; // Posición inicial en el centro
+        let direction = { x: 0, y: -1 }; // Dirección inicial (abajo)
+        let food = getRandomFood();
+        let score = 0;
+        let gameOver = false;
+
+        function getRandomFood() {
+            const randomX = Math.floor(Math.random() * numCols);
+            const randomY = Math.floor(Math.random() * numRows);
+            return { x: randomX, y: randomY };
+        }
+
+        function drawSnake() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff00';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
+            });
+        }
+
+        function drawFood() {
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize, gridSize);
+        }
+
+        function update() {
+            if (gameOver) return;
+
+            // Calcular nueva cabeza
+            const head = {
+                x: snake[0].x + direction.x,
+                y: snake[0].y + direction.y
+            };
+
+            // Verificar colisión con paredes
+            if (head.x < 0 || head.x >= numCols || head.y < 0 || head.y >= numRows) {
+                gameOver = true;
+                uiMessage.textContent = '¡Game Over! Chocó con la pared.';
+                return;
+            }
+
+            // Verificar colisión consigo mismo
+            for (let segment of snake) {
+                if (segment.x === head.x && segment.y === head.y) {
+                    gameOver = true;
+                    uiMessage.textContent = '¡Game Over! Chocó consigo mismo.';
+                    return;
+                }
+            }
+
+            // Si come comida
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                uiScore.textContent = `Puntuación: ${score}`;
+                food = getRandomFood();
+                // No mover la dirección (la serpiente crece)
+            } else {
+                // Normalmente se mueve y se añade la nueva cabeza
+                snake.unshift(head);
+            }
+
+            // Si no come, se elimina la cola
+            if (!eatFood) {
+                snake.pop();
+            }
+
+            // Asegurar que la nueva cabeza esté dentro de los límites
+            // (ya verificado arriba, pero por seguridad)
+            if (head.x < 0 || head.x >= numCols || head.y < 0 || head.y >= numRows) {
+                gameOver = true;
+                uiMessage.textContent = '¡Game Over! Chocó con la pared.';
+                return;
+            }
+
+            drawSnake();
+            drawFood();
+        }
+
+        // Variables auxiliares
+        let eatFood = false; // True si se comió comida en el último movimiento
+
+        function initGame() {
+            snake = [{ x: numCols / 2, y: numRows / 2 }];
+            direction = { x: 0, y: -1 };
+            food = getRandomFood();
+            score = 0;
+            gameOver = false;
+            eatFood = false;
+            drawSnake();
+            drawFood();
+            uiScore.textContent = `Puntuación: ${score}`;
+            uiMessage.textContent = '';
+        }
+
+        initGame();
+
+        // Manejo de teclas
+        document.addEventListener('keydown', (e) => {
+            if (gameOver) return;
+
+            switch (e.key) {
+                case ' ':
+                    // Reinicio con espacio
+                    if (gameOver) {
+                        initGame();
+                        requestAnimationFrame(update);
+                    }
+                    break;
+                case 'ArrowUp':
+                    if (direction.y !== 1) direction = { x: 0, y: -1 };
+                    break;
+                case 'ArrowDown':
+                    if (direction.y !== -1) direction = { x: 0, y: 1 };
+                    break;
+                case 'ArrowLeft':
+                    if (direction.x !== 1) direction = { x: -1, y: 0 };
+                    break;
+                case 'ArrowRight':
+                    if (direction.x !== -1) direction = { x: 1, y: 0 };
+                    break;
+                // Ignorar otras teclas
+            }
+        });
+
+        // Ciclo de juego
+        function gameLoop() {
+            if (gameOver) return;
+
+            update();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Iniciar el bucle de juego
+        requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>

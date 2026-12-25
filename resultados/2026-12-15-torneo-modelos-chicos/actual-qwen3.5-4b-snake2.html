@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de la Serpiente</title>
+  <style>
+    body { margin:0; background:#1a1a1a; color:#f0f0f0; font-family:Arial,Helvetica,sans-serif; }
+    canvas { border:2px solid #777; background:#000; }
+    #score { position:absolute; top:10px; left:10px; font-size:18px; }
+  </style>
+</head>
+<body>
+  <div id="score">Puntuación: 0</div>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+  <script>
+    /* -------------------------------------------------------------
+       Juego de la Serpiente – todo en un solo archivo HTML + JS
+       ------------------------------------------------------------- */
+
+    (function () {
+      // ---------- CONFIGURACIÓN INICIAL ----------
+      const canvas = document.getElementById(’gameCanvas’);
+      const ctx = canvas.getContext(’2d’);
+      const GRID = 10; // tamaño de cada casilla
+      const TOTAL_GRIDS = 40; // 400 píxeles / 10 = 40 grids por lado
+
+      // ---------- VARIABLES DEL JUEGO ----------
+      let snake = [{ x: 10, y: 10 }]; // posición inicial
+      let direction = { x: 1, y: 0 }; // dirección inicial (derecha)
+      let food = { x: 15, y: 15 }; // comida inicial
+      let score = 0;
+      let gameLoopId;
+
+      // ---------- FUNCIONES PRINCIPALES ----------
+      function initGame() {
+        snake = [{ x: 10, y: 10 }];
+        direction = { x: 1, y: 0 };
+        score = 0;
+        document.getElementById(’score’).textContent = ’Puntuación: ’ + score;
+        placeFood();
+      }
+
+      function placeFood() {
+        let newX, newY;
+        do {
+          newX = Math.floor(Math.random() * TOTAL_GRIDS);
+          newY = Math.floor(Math.random() * TOTAL_GRIDS);
+        } while (isSnakePosition(newX, newY)); // asegurar que no esté sobre la serpiente
+        food = { x: newX, y: newY };
+      }
+
+      function isSnakePosition(x, y) {
+        return snake.some(segment => segment.x === x && segment.y === y);
+      }
+
+      function update() {
+        // Mover la serpiente
+        const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+        snake.unshift(head);
+
+        // Comprobar si comió
+        if (head.x === food.x && head.y === food.y) {
+          score++;
+          document.getElementById(’score’).textContent = ’Puntuación: ’ + score;
+          placeFood();
+        }
+
+        // Comprobar colisión con paredes o consigo misma
+        if (head.x < 0 || head.x >= TOTAL_GRIDS || head.y < 0 || head.y >= TOTAL_GRIDS ||
+            snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+          clearInterval(gameLoopId);
+          alert(’¡Juego terminado! Presiona Espacio para reiniciar.’);
+          return;
+        }
+
+        // Borrar el canvas y dibujar de nuevo
+        ctx.fillStyle = ’#000’;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Dibujar serpiente
+        ctx.fillStyle = ’#0f0’;
+        snake.forEach(seg => {
+          ctx.fillRect(seg.x * GRID, seg.y * GRID, GRID, GRID);
+        });
+
+        // Dibujar comida
+        ctx.fillStyle = ’#f00’;
+        ctx.fillRect(food.x * GRID, food.y * GRID, GRID, GRID);
+      }
+
+      function draw() {
+        // Ya se dibuja en update(), pero si quisieras dibujar algo extra:
+      }
+
+      // ---------- BUCLE PRINCIPAL ----------
+      gameLoopId = setInterval(() => {
+        update();
+      }, 100); // 10 ms por frame (ajustar velocidad)
+
+      // ---------- CONTROLES ----------
+      document.addEventListener(’keydown’, e => {
+        if (e.key === ’ArrowRight’) direction = { x: 1, y: 0 };
+        else if (e.key === ’ArrowLeft’) direction = { x: -1, y: 0 };
+        else if (e.key === ’ArrowDown’) direction = { x: 0, y: 1 };
+        else if (e.key === ’ArrowUp’) direction = { x: 0, y: -1 };
+        else if (e.key === ’ ’) initGame(); // tecla Espacio reinicia
+      });
+
+      // ---------- LLEVAR A CABO AL CARGAR ----------
+      window.onload = () => {
+        initGame();
+      };
+    })();
+  </script>
+</body>
+</html>

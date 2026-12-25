@@ -1,0 +1,36 @@
+{
+ "choices": [
+  {
+   "finish_reason": "stop",
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Snake Game</title>\n<style>\n* { margin: 0; padding: 0; box-sizing: border-box; }\nbody {\ndisplay: flex;\njustify-content: center;\nalign-items: center;\nheight: 100vh;\nbackground: #1a1a2e;\nfont-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\noverflow: hidden;\n}\n#gameContainer {\nposition: relative;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\n}\n#gameCanvas {\nborder: 3px solid #e94560;\nborder-radius: 8px;\nbox-shadow: 0 0 30px rgba(233, 69, 96, 0.3);\n}\n#score {\ncolor: #eee;\nfont-size: 24px;\nmargin-bottom: 10px;\nletter-spacing: 2px;\n}\n#overlay {\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\ncolor: #e94560;\nfont-size: 28px;\ntext-align: center;\ndisplay: none;\nbackground: rgba(0, 0, 0, 0.7);\npadding: 30px 40px;\nborder-radius: 12px;\nline-height: 1.8;\n}\n</style>\n</head>\n<body>\n<div id=\"gameContainer\">\n<div id=\"score\">Puntos: 0</div>\n<canvas id=\"gameCanvas\" width=\"400\" height=\"400\"></canvas>\n<div id=\"overlay\">\n<div>¡Game Over!</div>\n<div>Puntuación: <span id=\"finalScore\">0</span></div>\n<div style=\"font-size: 18px; margin-top: 10px;\">Presiona ESPACIO para reiniciar</div>\n</div>\n</div>\n\n<script>\nconst canvas = document.getElementById('gameCanvas');\nconst ctx = canvas.getContext('2d');\nconst scoreDisplay = document.getElementById('score');\nconst overlay = document.getElementById('overlay');\nconst finalScoreDisplay = document.getElementById('finalScore');\n\nconst GRID = 20;\nconst COLS = canvas.width / GRID;\nconst ROWS = canvas.height / GRID;\nconst SPEED = 120;\n\nlet snake, direction, nextDirection, food, score, gameLoop, gameOver;\n\nfunction init() {\nsnake = [\n{ x: Math.floor(COLS / 2), y: Math.floor(ROWS / 2) }\n];\ndirection = { x: 1, y: 0 };\nnextDirection = { x: 1, y: 0 };\nscore = 0;\ngameOver = false;\noverlay.style.display = 'none';\nscoreDisplay.textContent = 'Puntos: 0';\nspawnFood();\nif (gameLoop) clearInterval(gameLoop);\ngameLoop = setInterval(update, SPEED);\n}\n\nfunction spawnFood() {\nlet pos;\ndo {\npos = {\nx: Math.floor(Math.random() * COLS),\ny: Math.floor(Math.random() * ROWS)\n};\n} while (snake.some(seg => seg.x === pos.x && seg.y === pos.y));\nfood = pos;\n}\n\nfunction update() {\nif (gameOver) return;\n\ndirection = { ...nextDirection };\nconst head = {\nx: snake[0].x + direction.x,\ny: snake[0].y + direction.y\n};\n\n// Colisión con paredes\nif (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {\nendGame();\nreturn;\n}\n\n// Colisión consigo misma\nif (snake.some(seg => seg.x === head.x && seg.y === head.y)) {\nendGame();\nreturn;\n}\n\nsnake.unshift(head);\n\nif (head.x === food.x && head.y === food.y) {\nscore++;\nscoreDisplay.textContent = 'Puntos: ' + score;\nspawnFood();\n} else {\nsnake.pop();\n}\n\ndraw();\n}\n\nfunction endGame() {\ngameOver = true;\nclearInterval(gameLoop);\nfinalScoreDisplay.textContent = score;\noverlay.style.display = 'block';\n}\n\nfunction draw() {\n// Fondo\nctx.fillStyle = '#16213e';\nctx.fillRect(0, 0, canvas.width, canvas.height);\n\n// Cuadrícula sutil\nctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';\nfor (let i = 0; i <= COLS; i++) {\nctx.beginPath();\nctx.moveTo(i * GRID, 0);\nctx.lineTo(i * GRID, canvas.height);\nctx.stroke();\n}\nfor (let i = 0; i <= ROWS; i++) {\nctx.beginPath();\nctx.moveTo(0, i * GRID);\nctx.lineTo(canvas.width, i * GRID);\nctx.stroke();\n}\n\n// Comida (manzana)\nconst foodX = food.x * GRID + GRID / 2;\nconst foodY = food.y * GRID + GRID / 2;\nctx.beginPath();\nctx.arc(foodX, foodY, GRID / 2 - 2, 0, Math.PI * 2);\nctx.fillStyle = '#e94560';\nctx.fill();\nctx.closePath();\n\n// Brillo de la comida\nctx.beginPath();\nctx.arc(foodX - 3, foodY - 3, 3, 0, Math.PI * 2);\nctx.fillStyle = '#ff6b81';\nctx.fill();\nctx.closePath();\n\n// Serpiente\nsnake.forEach((seg, index) => {\nconst x = seg.x * GRID;\nconst y = seg.y * GRID;\n\nif (index === 0) {\n// Cabeza\nctx.fillStyle = '#00ff41';\nctx.fillRect(x + 1, y + 1, GRID - 2, GRID - 2);\nctx.strokeStyle = '#00cc34';\nctx.lineWidth = 1;\nctx.strokeRect(x + 1, y + 1, GRID - 2, GRID - 2);\n\n// Ojos según dirección\nctx.fillStyle = '#fff';\nconst eyeOffset = 5;\nif (direction.x === 1) {\nctx.beginPath(); ctx.arc(x + 14, y + 6, 3, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 14, y + 14, 3, 0, Math.PI * 2); ctx.fill();\nctx.fillStyle = '#1a1a2e';\nctx.beginPath(); ctx.arc(x + 15, y + 6, 1.5, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 15, y + 14, 1.5, 0, Math.PI * 2); ctx.fill();\n} else if (direction.x === -1) {\nctx.beginPath(); ctx.arc(x + 6, y + 6, 3, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 6, y + 14, 3, 0, Math.PI * 2); ctx.fill();\nctx.fillStyle = '#1a1a2e';\nctx.beginPath(); ctx.arc(x + 5, y + 6, 1.5, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 5, y + 14, 1.5, 0, Math.PI * 2); ctx.fill();\n} else if (direction.y === -1) {\nctx.beginPath(); ctx.arc(x + 6, y + 6, 3, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 14, y + 6, 3, 0, Math.PI * 2); ctx.fill();\nctx.fillStyle = '#1a1a2e';\nctx.beginPath(); ctx.arc(x + 6, y + 5, 1.5, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 14, y + 5, 1.5, 0, Math.PI * 2); ctx.fill();\n} else {\nctx.beginPath(); ctx.arc(x + 6, y + 14, 3, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 14, y + 14, 3, 0, Math.PI * 2); ctx.fill();\nctx.fillStyle = '#1a1a2e';\nctx.beginPath(); ctx.arc(x + 6, y + 15, 1.5, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(x + 14, y + 15, 1.5, 0, Math.PI * 2); ctx.fill();\n}\n} else {\n// Cuerpo con degradado\nconst ratio = 1 - (index / snake.length) * 0.6;\nconst g = Math.floor(255 * ratio);\nctx.fillStyle = `rgb(0, ${g}, 65)`;\nctx.fillRect(x + 1, y + 1, GRID - 2, GRID - 2);\nctx.strokeStyle = `rgba(0, 200, 50, 0.3)`;\nctx.lineWidth = 0.5;\nctx.strokeRect(x + 1, y + 1, GRID - 2, GRID - 2);\n}\n});\n}\n\ndocument.addEventListener('keydown', (e) => {\nswitch (e.key) {\ncase 'ArrowUp':\nif (direction.y !== 1) nextDirection = { x: 0, y: -1 };\nbreak;\ncase 'ArrowDown':\nif (direction.y !== -1) nextDirection = { x: 0, y: 1 };\nbreak;\ncase 'ArrowLeft':\nif (direction.x !== 1) nextDirection = { x: -1, y: 0 };\nbreak;\ncase 'ArrowRight':\nif (direction.x !== -1) nextDirection = { x: 1, y: 0 };\nbreak;\ncase ' ':\ne.preventDefault();\nif (gameOver) init();\nbreak;\n}\ne.preventDefault();\n});\n\ninit();\n</script>\n</body>\n</html>\n```"
+   }
+  }
+ ],
+ "created": 1796843109,
+ "model": "heretic",
+ "system_fingerprint": "b13099-666841044",
+ "object": "chat.completion",
+ "usage": {
+  "completion_tokens": 2415,
+  "prompt_tokens": 152,
+  "total_tokens": 2567,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "id": "chatcmpl-lSLF9Ldd4RnoFlV9PibNkRJmPF1Csqfm",
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 152,
+  "prompt_ms": 13886.993,
+  "prompt_per_token_ms": 91.36179605263158,
+  "prompt_per_second": 10.945494103727134,
+  "predicted_n": 2415,
+  "predicted_ms": 171978.409,
+  "predicted_per_token_ms": 71.24209154929578,
+  "predicted_per_second": 14.036645728011125
+ }
+}

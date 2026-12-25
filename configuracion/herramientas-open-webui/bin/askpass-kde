@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pide la contraseña de sudo con una ventana de KDE. La usa la herramienta "Terminal" de la IA local.
+# Open WebUI arranca antes que el escritorio y no sabe dónde está la pantalla: la tomamos ahora
+# de la sesión de systemd (DISPLAY, WAYLAND_DISPLAY y XAUTHORITY cambian en cada inicio de sesión).
+for v in DISPLAY WAYLAND_DISPLAY XAUTHORITY; do
+  val=$(systemctl --user show-environment 2>/dev/null | sed -n "s/^$v=//p")
+  [ -n "$val" ] && export "$v=$val"
+done
+exec /usr/bin/kdialog --title "La IA local pide permiso de administrador" \
+  --password "La IA local quiere ejecutar como administrador:
+
+${IA_COMANDO:-(comando no indicado)}
+
+Escribe tu contraseña solo si aprobaste este comando. Cancela para negarlo."

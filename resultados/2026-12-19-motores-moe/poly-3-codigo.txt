@@ -1,0 +1,42 @@
+# Función para verificar si un número es primo
+
+```python
+def es_primo(numero):
+    """
+    Determina si un número es primo.
+    
+    Un número primo es aquel que solo es divisible entre 1 y sí mismo.
+    
+    Args:
+        numero: El número a verificar.
+    
+    Returns:
+        True si el número es primo, False si no lo es.
+    """
+    # Los números menores o iguales a 1 no son primos
+    if numero <= 1:
+        return False
+    
+    # El 2 es el único número par primo
+    if numero == 2:
+        return True
+    
+    # Si es par y mayor que 2, no es primo
+    if numero % 2 == 0:
+        return False
+    
+    # Verificamos divisores impares desde 3 hasta la raíz cuadrada del número
+    # Solo necesitamos revisar hasta sqrt(numero) porque si un número tiene
+    # un divisor mayor a su raíz cuadrada, también tendrá uno menor
+    for i in range(3, int(numero ** 0.5) + 1, 2):
+        if numero % i == 0:
+            return False
+    
+    return True
+
+
+# ──────────────────────────────────────────────
+# EJEMPLOS DE USO
+# ──────────────────────────────────────────────
+
+# Ejemplo 1: Ver

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de la Serpiente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #contenedor {
+            text-align: center;
+        }
+
+        #puntuacion {
+            color: #00ff41;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        canvas {
+            border: 3px solid #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.05);
+            display: block;
+            margin: 0 auto;
+        }
+
+        #mensaje {
+            color: #ff4141;
+            font-size: 24px;
+            margin-top: 15px;
+            min-height: 35px;
+            text-shadow: 0 0 10px rgba(255, 65, 65, 0.5);
+        }
+
+        #instrucciones {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="contenedor">
+        <div id="puntuacion">Puntos: 0 | Récord: 0</div>
+        <canvas id="canvas" width="600" height="600"></canvas>
+        <div id="mensaje">Presiona ESPACIO para jugar</div>
+        <div id="instrucciones">← ↑ → ↓ para mover | ESPACIO para reiniciar</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const puntuacionEl = document.getElementById('puntuacion');
+        const mensajeEl = document.getElementById('mensaje');
+
+        const TAMAÑO_CELDA = 20;
+        const COLUMNAS = canvas.width / TAMAÑO_CELDA;
+        const FILAS = canvas.height / TAMAÑO_CELDA;
+        const VELOCIDAD_INICIAL = 8; // frames por segundo aproximados (ms entre movimientos)
+
+        let serpiente, direccion, comida, puntuacion, record, juegoActivo, gameLoop, velocidad;
+        let ultimaDireccion;
+        let particulasComida = [];
+
+        function init() {
+            const centroX = Math.floor(COLUMNAS / 2);
+            const centroY = Math.floor(FILAS / 2);
+
+            serpiente = [
+                { x: centroX, y: centroY },
+                { x: centroX - 1, y: centroY },
+                { x: centroX - 2, y: centroY }
+            ];
+
+            direccion = { x: 1, y: 0 };
+            ultimaDireccion = { ...direccion };
+            puntuacion = 0;
+            velocidad = VELOCIDAD_INICIAL;
+            juegoActivo = false;
+            particulasComida = [];
+            generarComida();
+            actualizarPuntuacion();
+            mensajeEl.textContent = 'Presiona ESPACIO para jugar';
+            mensajeEl.style.color = '#ff4141';
+            dibujar();
+        }
+
+        function generarComida() {
+            let nuevaPosicion;
+            let posicionValida = false;
+
+            while (!posicionValida) {
+                nuevaPosicion = {
+                    x: Math.floor(Math.random() * COLUMNAS),
+                    y: Math.floor(Math.random() * FILAS)
+                };
+
+                posicionValida = !serpiente.some(seg => seg.x === nuevaPosicion.x && seg.y === nuevaPosicion.y);
+            }
+
+            comida = nuevaPosicion;
+        }
+
+        function actualizarPuntuacion() {
+            puntuacionEl.textContent = `Puntos: ${puntuacion} | Récord: ${record || 0}`;
+        }
+
+        function crearParticulas(x, y) {
+            for (let i = 0; i < 8; i++) {
+                particulasComida.push({
+                    x: x * TAMAÑO_CELDA + TAMAÑO_CELDA / 2,
+                    y: y * TAMAÑO_CELDA + TAMAÑO_CELDA / 2,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    vida: 1,
+                    color: Math.random() > 0.5 ? '#ff4141' : '#ffaa00'
+                });
+            }
+        }
+
+        function actualizarParticulas() {
+            for (let i = particulasComida.length - 1; i >= 0; i--) {
+                const p = particulasComida[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vida -= 0.05;
+                if (p.vida <= 0) {
+                    particulasComida.splice(i, 1);
+                }
+            }
+        }
+
+        function moverSerpiente() {
+            direccion = { ...ultimaDireccion };
+
+            const cabeza = { x: serpiente[0].x + direccion.x, y: serpiente[0].y + direccion.y };
+
+            // Detectar colisión con paredes
+            if (cabeza.x < 0 || cabeza.x >= COLUMNAS || cabeza.y < 0 || cabeza.y >= FILAS) {
+                gameOver();
+                return;
+            }
+
+            // Detectar colisión consigo misma
+            if (serpiente.some(seg => seg.x === cabeza.x && seg.y === cabeza.y)) {
+                gameOver();
+                return;
+            }
+
+            serpiente.unshift(cabeza);
+
+            // Verificar si comió
+            if (cabeza.x === comida.x && cabeza.y === comida.y) {
+                puntuacion++;
+                crearParticulas(comida.x, comida.y);
+                generarComida();
+
+                // Aumentar velocidad cada 5 puntos
+                if (puntuacion % 5 === 0 && velocidad > 4) {
+                    velocidad -= 1;
+                    clearInterval(gameLoop);
+                    gameLoop = setInterval(moverSerpiente, 1000 / velocidad);
+                }
+
+                actualizarPuntuacion();
+            } else {
+                serpiente.pop();
+            }
+        }
+
+        function gameOver() {
+            juegoActivo = false;
+            clearInterval(gameLoop);
+
+            if (puntuacion > record) {
+                record = puntuacion;
+                mensajeEl.textContent = `¡Nuevo récord: ${puntuacion}! Presiona ESPACIO para reiniciar`;
+                mensajeEl.style.color = '#ffaa00';
+            } else {
+                mensajeEl.textContent = `Game Over - Puntos: ${puntuacion}. Presiona ESPACIO para reiniciar`;
+                mensajeEl.style.color = '#ff4141';
+            }
+
+            actualizarPuntuacion();
+        }
+
+        function dibujar() {
+            // Fondo
+            ctx.fillStyle = '#0f0f23';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Cuadrícula sutil
+            ctx.strokeStyle = 'rgba(0, 255, 65, 0.03)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i <= COLUMNAS; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * TAMAÑO_CELDA, 0);
+                ctx.lineTo(i * TAMAÑO_CELDA, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= FILAS; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * TAMAÑO_CELDA);
+                ctx.lineTo(canvas.width, i * TAMAÑO_CELDA);
+                ctx.stroke();
+            }
+
+            // Comida con efecto de brillo
+            const tiempo = Date.now() / 1000;
+            const pulso = Math.sin(tiempo * 3) * 0.3 + 0.7;
+
+            ctx.save();
+            ctx.shadowColor = '#ff4141';
+            ctx.shadowBlur = 15 * pulso;
+            ctx.fillStyle = '#ff4141';
+            ctx.beginPath();
+            const comidaCentroX = comida.x * TAMAÑO_CELDA + TAMAÑO_CELDA / 2;
+            const comidaCentroY = comida.y * TAMAÑO_CELDA + TAMAÑO_CELDA / 2;
+            ctx.arc(comidaCentroX, comidaCentroY, TAMAÑO_CELDA / 2.5 * pulso + 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Serpiente
+            serpiente.forEach((seg, index) => {
+                const x = seg.x * TAMAÑO_CELDA;
+                const y = seg.y * TAMAÑO_CELDA;
+
+                if (index === 0) {
+                    // Cabeza
+                    ctx.save();
+                    ctx.shadowColor = '#00ff41';
+                    ctx.shadowBlur = 10;
+                    ctx.fillStyle = '#00ff41';
+                    ctx.beginPath();
+                    ctx.roundRect(x + 1, y + 1, TAMAÑO_CELDA - 2, TAMAÑO_CELDA - 2, 5);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Ojos
+                    ctx.fillStyle = '#0f0f23';
+                    let ojo1x, ojo1y, ojo2x, ojo2y;
+                    const offset = 4;
+                    const eyeSize = 3;
+
+                    if (direccion.x === 1) {
+                        ojo1x = x + TAMAÑO_CELDA - offset; ojo1y = y + 5;
+                        ojo2x = x + TAMAÑO_CELDA - offset; ojo2y = y + TAMAÑO_CELDA - 5;
+                    } else if (direccion.x === -1) {
+                        ojo1x = x + offset; ojo1y = y + 5;
+                        ojo2x = x + offset; ojo2y = y + TAMAÑO_CELDA - 5;
+                    } else if (direccion.y === -1) {
+                        ojo1x = x + 5; ojo1y = y + offset;
+                        ojo2x = x + TAMAÑO_CELDA - 5; ojo2y = y + offset;
+                    } else {
+                        ojo1x = x + 5; ojo1y = y + TAMAÑO_CELDA - offset;
+                        ojo2x = x + TAMAÑO_CELDA - 5; ojo2y = y + TAMAÑO_CELDA - offset;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(ojo1x, ojo1y, eyeSize, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(ojo2x, ojo2y, eyeSize, 0, Math.PI * 2);
+                    ctx.fill();
+
+                } else {
+                    // Cuerpo con degradado
+                    const progreso = index / serpiente.length;
+                    const verde = Math.floor(255 - progreso * 100);
+                    const alpha = 1 - progreso * 0.4;
+                    ctx.fillStyle = `rgba(0, ${verde}, ${Math.floor(65 - progreso * 65)}, ${alpha})`;
+                    
+                    const padding = 1 + progreso;
+                    ctx.beginPath();
+                    ctx.roundRect(x + padding, y + padding, TAMAÑO_CELDA - padding * 2, TAMAÑO_CELDA - padding * 2, 3);
+                    ctx.fill();
+                }
+            });
+
+            // Partículas de comida
+            particulasComida.forEach(p => {
+                ctx.globalAlpha = p.vida;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            // Si el juego está inactivo, dibujar overlay
+            if (!juegoActivo) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function animar() {
+            actualizarParticulas();
+            dibujar();
+            requestAnimationFrame(animar);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            // Reiniciar con ESPACIO
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!juegoActivo) {
+                    init();
+                    juegoActivo = true;
+                    mensajeEl.textContent = '';
+                    gameLoop = setInterval(moverSerpiente, 1000 / velocidad);
+                } else {
+                    // Reiniciar si ya está jugando
+                    clearInterval(gameLoop);
+                    init();
+                    juegoActivo = true;
+                    mensajeEl.textContent = '';
+                    gameLoop = setInterval(moverSerpiente, 1000 / velocidad);
+                }
+                return;
+            }
+
+            if (!juegoActivo) return;
+
+            e.preventDefault();
+
+            switch (e.key) {
+                case 'ArrowUp':
+                    if (direccion.y !== 1) ultimaDireccion = { x: 0, y: -1 };
+                    break;
+                case 'ArrowDown':
+                    if (direccion.y !== -1) ultimaDireccion = { x: 0, y: 1 };
+                    break;
+                case 'ArrowLeft':
+                    if (direccion.x !== 1) ultimaDireccion = { x: -1, y: 0 };
+                    break;
+                case 'ArrowRight':
+                    if (direccion.x !== -1) ultimaDireccion = { x: 1, y: 0 };
+                    break;
+            }
+        });
+
+        // Iniciar
+        record = 0;
+        init();
+        animar();
+    </script>
+</body>
+</html>

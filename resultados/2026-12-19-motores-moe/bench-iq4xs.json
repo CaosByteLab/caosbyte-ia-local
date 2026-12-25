@@ -1,0 +1,47 @@
+[
+ {
+  "prueba": "calentar",
+  "prompt_tokens": 17,
+  "tokens": 11,
+  "s_hasta_1er_token": 35.58,
+  "lectura_tok_s": 0.5,
+  "escritura_tok_s": 1.2,
+  "texto": "¡Hola! ¿En qué puedo ayudarte hoy?"
+ },
+ {
+  "prueba": "explicar-1",
+  "prompt_tokens": 32,
+  "tokens": 300,
+  "s_hasta_1er_token": 14.07,
+  "lectura_tok_s": 2.3,
+  "escritura_tok_s": 9.0,
+  "texto": "# La fotosíntesis\n\nLa **fotosíntesis** es el proceso biológico mediante el cual las plantas, las algas y ciertas bacterias transforman la energía luminosa del Sol en energía química almacenada en moléculas orgánicas. Es uno de los procesos más importantes de la Tierra, porque constituye la base de casi todas las cadenas alimentarias y la principal fuente de oxígeno atmosférico.\n\n## ¿Dónde ocurre?\n\nEl proceso tiene lugar preferentemente en las **hojas**, dentro de unas estructuras celulares llamadas **cloroplastos**. Estos contienen **clorofila**, el pigmento verde que absorbe la luz (sobre todo en las franjas azul-rojiza del espectro) y refleja la luz verde, lo que explica el color de las plantas.\n\n## ¿Cómo funciona?\n\nPara realizarla se necesitan tres elementos básicos: **dióxido de carbono** (que entra por los estomas de las hojas), **agua** (absorbida por las raíces y transportada por el xilema) y **energía luminosa**. A cambio se producen **glucosa** y **oxígeno**:\n\n**6CO₂ + 6H₂O + luz → C₆H₁₂O₆ + 6O₂**\n\nPuede dividirse en dos etapas:\n\n1. **Fase clara o dependiente de la luz** (en los tilacoides"
+ },
+ {
+  "prueba": "explicar-2",
+  "prompt_tokens": 29,
+  "tokens": 300,
+  "s_hasta_1er_token": 0.89,
+  "lectura_tok_s": 32.4,
+  "escritura_tok_s": 26.4,
+  "texto": "## ¿Cómo funciona una vacuna?\n\nTu sistema inmunológico tiene la capacidad de reconocer y destruir agentes patógenos (virus y bacterias) que causan enfermedades. Para hacerlo, produce anticuerpos y activa células defensivas especializadas contra las proteínas extrañas del microorganismo, llamadas antígenos. El problema es que la primera vez que enfrentas un patógeno, la respuesta es lenta: puede tardar días o semanas, tiempo suficiente para que la enfermedad se desarrolle gravemente.\n\nUna vacuna \"entrena\" a tu inmunidad por adelantado. Contiene una versión debilitada, inactivada o fragmentada del patógeno (o solo las instrucciones genéticas para fabricar una de sus proteínas), en dosis pequeñas y seguras. Esto activa tu sistema inmunitario sin causarte la enfermedad. Como consecuencia, tu cuerpo produce anticuerpos y, sobre todo, **linfocitos de memoria**: células que permanecen en el organismo durante años o décadas.\n\nSi más adelante encounteras al patógeno real, esas células记忆 lo reconocen de inmediato y montan una respuesta rápida y potente, eliminándolo antes de que cause síntomas. Por eso muchas personas ni siquiera saben que se infectaron.\n\nAdemás de protegerte individualmente, las vacunas reducen la circulación del patógeno en la población. Cuando la mayoría está inmunizada, resulta difícil que el virus encuentre nuevos hospedadores, lo que protege a"
+ },
+ {
+  "prueba": "codigo",
+  "prompt_tokens": 33,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.12,
+  "lectura_tok_s": 29.4,
+  "escritura_tok_s": 29.0,
+  "texto": "# Función para verificar si un número es primo\n\n```python\ndef es_primo(numero):\n    \"\"\"\n    Determina si un número entero es primo.\n    \n    Un número primo es aquel mayor que 1 que solo tiene\n    dos divisores: el 1 y él mismo.\n    \n    Parámetros:\n        numero (int): El número a evaluar.\n        \n    Retorno:\n        bool: True si el número es primo, False en caso contrario.\n    \"\"\"\n    # Los números menores o iguales a 1 no son primos\n    # (por definición, los primos deben ser mayores que 1)\n    if numero <= 1:\n        return False\n    \n    # El 2 es el único número par primo\n    # Cualquier otro número par se descarta de inmediato\n    if numero == 2:\n        return True\n    if numero % 2 == 0:\n        return False\n    \n    # Solo probamos con impares hasta la raíz cuadrada del número.\n    # Si 'numero' no tiene divisores hasta su raíz cuadrada,\n    # tampoco los tendrá más allá (evitamos recorridos innecesarios).\n    # range(3, raíz+1, 2) recorre: 3, 5, 7, 9, ...\n    limite = int(numero ** 0.5) + 1\n    \n    for"
+ },
+ {
+  "prueba": "leer-doc",
+  "prompt_tokens": 2420,
+  "tokens": 120,
+  "s_hasta_1er_token": 37.59,
+  "lectura_tok_s": 64.4,
+  "escritura_tok_s": 24.0,
+  "texto": "Este registro documenta la migración de un PC con una RX 5700 XT desde Ollama (que daba 6-14 tok/s y reiniciaba la GPU) hacia llama.cpp oficial, alcanzando hasta ~580 tok/s de lectura, junto con el uso de Open WebUI como interfaz y un coordinador que mantiene un solo motor en VRAM. A lo largo de noviembre y diciembre se probaron varios modelos (Qwen3 8B, Gemma, Granite, MoE de 35B) midiendo velocidad, VRAM"
+ }
+]

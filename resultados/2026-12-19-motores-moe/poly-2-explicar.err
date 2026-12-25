@@ -1,0 +1,11 @@
+strata-poly: GPU device 0 of 1: no integrated device, all 1 device(s) are kept
+strata-poly: Qwen4 PLE table 10986 MiB: madvise(MADV_RANDOM) applied
+strata-poly: Qwen4 PLE gather pool: 32 threads (STRATA_PLE_THREADS)
+strata-poly: Qwen4 q8_0 KV cache: 544 bytes a row
+strata-poly: qwen4: GDN read-only verify active (30 layers, max_rows=15, 28.7 MiB stash; up to 379 MiB snapshots eliminated)
+strata-poly: Qwen4 STRATA_GDN_MMA: unchanged (unsupported shape, architecture or shared memory)
+strata-poly: post-cache VRAM audit: +48 MiB (graphs=48 MiB) -> effective reserve 816 MiB
+strata-poly: loaded in 10.1 s; 2770 of 10240 routed experts in VRAM (3.1 GiB), 6 CPU threads
+strata-poly: XGrammar constrained decoding ready (vocab=248320, stop_ids=1)
+prompt 34 tokens 35.0 tok/s, generated 300 tokens 25.68 tok/s (length); experts from VRAM 89.1%, CPU experts 10.1 ms/token, router wait 16.4 ms/token, 2128 experts swapped into VRAM, 0 experts uploaded ahead for 0 uses, 0 left out, 4 of 15 guessed tokens right
+strata-poly: async swap ranker: 275 hits, 21 misses

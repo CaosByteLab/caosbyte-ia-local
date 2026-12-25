@@ -1,0 +1,24 @@
+[Unit]
+Description=Open WebUI (chat local con Ollama)
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/open-webui serve --host 127.0.0.1 --port 8080
+Environment=DATA_DIR=%h/.local/share/open-webui
+Environment=OLLAMA_BASE_URL=http://127.0.0.1:11434
+Environment=WEBUI_AUTH=False
+# Solo su propia pagina puede hablarle desde el navegador (antes: cualquier web)
+Environment="CORS_ALLOW_ORIGIN=http://127.0.0.1:8080;http://localhost:8080"
+Environment=ENABLE_OPENAI_API=True
+Environment=OPENAI_API_BASE_URL=http://127.0.0.1:8081/v1
+Environment=OPENAI_API_KEY=none
+Environment=ENABLE_OLLAMA_API=False
+Environment=DEFAULT_MODELS=qwen3.5-9b
+Environment=ANONYMIZED_TELEMETRY=False
+Environment=DO_NOT_TRACK=True
+Environment=SCARF_NO_ANALYTICS=True
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

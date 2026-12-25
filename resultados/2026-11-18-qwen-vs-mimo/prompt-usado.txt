@@ -1,0 +1,1 @@
+Crea el juego de la serpiente (snake) completo en un solo archivo HTML con JavaScript y canvas. Requisitos: movimiento con las flechas del teclado, comida en posición aleatoria, la serpiente crece al comer, game over al chocar con las paredes o consigo misma, puntuación visible y poder reiniciar con la tecla Espacio. Responde solo con el código.

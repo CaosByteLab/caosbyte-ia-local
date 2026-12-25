@@ -1,0 +1,57 @@
+# Continue → modelos locales del llama-server (router en 127.0.0.1:8081).
+# Sin autocompletado a propósito: con 8 GB de VRAM cabe un modelo a la vez y
+# el autocompletado obligaría a cambiar de modelo en cada pulsación.
+name: Qwen local
+version: 1.0.0
+schema: v1
+
+rules:
+  - Responde siempre en español, con explicaciones completas pero sin relleno.
+  - Si en la raíz del proyecto existe CLAUDE.md o README.md, léelo PRIMERO con read_file antes de explorar; ahí está el resumen del stack, la arquitectura y el estado.
+  - Nunca ejecutes ls -R, find sin filtros ni comandos que recorran todo el proyecto; ignora build/, .dart_tool/, android/, ios/, node_modules/ y .git/. Lee archivos concretos.
+  - Si una herramienta falla dos veces, detente y dile al usuario exactamente qué falló. Nunca inventes ni supongas el contenido del proyecto.
+
+models:
+  - name: Qwen3.5 9B - principal (local)
+    provider: openai
+    model: qwen3.5-9b
+    apiBase: http://127.0.0.1:8081/v1
+    apiKey: local
+    roles: [chat, edit, apply]
+    capabilities: [tool_use, image_input]
+    defaultCompletionOptions:
+      contextLength: 32768
+      maxTokens: 4096
+
+  - name: Nemotron E4B - rápido (local)
+    provider: openai
+    model: nemotron-e4b
+    apiBase: http://127.0.0.1:8081/v1
+    apiKey: local
+    roles: [chat, edit, apply]
+    capabilities: [tool_use, image_input]
+    defaultCompletionOptions:
+      contextLength: 32768
+      maxTokens: 4096
+
+  # Qwen4 rápido (PolyStrata, 2026-12-19): el mismo Qwen4 Heretic sin parche, ~2 veces más rápido. Primera respuesta lenta (~30 s).
+  - name: Qwen4 rápido - para código (local)
+    provider: openai
+    model: qwen4-rapido
+    apiBase: http://127.0.0.1:8081/v1
+    apiKey: local
+    roles: [chat, edit, apply]
+    defaultCompletionOptions:
+      contextLength: 16384
+      maxTokens: 4096
+
+  # Qwen4 35B MoE: más conocimiento y mejor código, pero ~14 tok/s. Sin herramientas (solo chat).
+  - name: Qwen4 35B - el más sabio, lento (local)
+    provider: openai
+    model: qwen4-35b-a3b
+    apiBase: http://127.0.0.1:8081/v1
+    apiKey: local
+    roles: [chat, edit]
+    defaultCompletionOptions:
+      contextLength: 16384
+      maxTokens: 4096

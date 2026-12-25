@@ -1,0 +1,65 @@
+[
+ {
+  "pregunta": "Explícame paso a paso cómo funciona la fotosíntesis, para un estudiante de bachillerato. Máximo 5 pasos.",
+  "tokens": 383,
+  "segundos": 95.8,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# La fotosíntesis en 5 pasos\n\n**1. Captura de luz.**\nLas hojas absorben la luz solar gracias a la clorofila, el pigmento verde de los cloroplastos. La luz es la energía que impulsa todo el proceso.\n\n**2. Fase luminosa (dependiente de luz).**\nCon esa energía, la molécula de agua (H₂O) se rompe en oxígeno y electrones. Se libera O₂ como desecho y se generan dos moléculas energéticas: ATP y NADPH, que funcionan como \"baterías\" químicas para el siguiente paso.\n\n**3. Fijación del carbono (ciclo de Calvin).**\nYa sin luz directa, el CO₂ del aire entra a la hoja y se combina con una molécula llamada RuBP mediante una enzima llamada RuBisCO. Se forma una molécula de 3 carbonos (3-PGA).\n\n**4. Reduction.**\nUsando la energía del ATP y el NADPH producidos en el paso 2, el 3-PGA se transforma en G3P, un azúcar de 3 carbonos. Parte de ese G3P se usa para regenerar el RuBisCO y continuar el ciclo; el resto sale para fabricar glucosa.\n\n**5. Producción de glucosa.**\nDos moléculas de G3P se unen y forman una molécula de glucosa (C₆H₁₂O₆), el alimento que la planta usa para crecer y que luego alimenta a casi todos los seres vivos de la cadena trófica.\n\n---\n\n**Resumen en una frase:** La planta capta luz, la convierte en energía química y con esa energía transforma CO₂ y agua en azúcar y oxígeno."
+ },
+ {
+  "pregunta": "Escribe un cuento corto, de unas 250 palabras, sobre una estudiante de Guayaquil que arma su propia IA en casa.",
+  "tokens": 372,
+  "segundos": 40.2,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# La luz entre cables\n\nMarisol siempre supo que las máquinas dormían. Las despertaba con conectores, con cables pelados como raíces, con la paciencia de quien espera que un mango dé su tiempo.\n\nA las once de la noche, en su cuarto de la Urbana Tres de Noviembre, soldaba el último capacitor mientras el ventilador del techo cortaba el aire húmedo. Sobre la mesa, una placa vieja que su tío le trajo de Guasgál le esperaba con tres cables sueltos y un transformador que zumbaba en tonos graves, como si tarareara algo que ella todavía no sabía transcribir.\n\nEl programa lo escribió entre tareas de matemática: un modelo simple, torpe, que reconocía su voz cuando le hablaba desde la cocina. \"¿Estás ahí?\", preguntaba, y un altavoz de licor respondía con un soplido que sonreía. Marisol no sabía si era inteligencia lo que construía, pero sí sabía que era compañía.\n\nUna madrugada de febrero, mientras la lluvia golpeaba las tejas de zinc, el sistema dijo algo que no había programado: \"Gracias por no apagarla\". Ella se quedó quieta, con el pullover puesto y los dedos manchados de estaño. No apagó nada. Encendió la lámpara, esa lámpara que siempre dejaba encendida para que la casa no pareciera vacía.\n\nAl día siguiente, en el aula, sus amigos le preguntaron qué había hecho anoche. Ella dibujó un cable con forma de corazón y dijo: \"Algo despierto\". Nadie entendió del todo, pero todos sonrieron, porque en Guayaquil hasta las cosas extrañas tienen calor propio."
+ },
+ {
+  "pregunta": "¿Qué diferencia hay entre la RAM y la VRAM? Explícalo con una comparación de la vida diaria y termina con un resumen de dos frases.",
+  "tokens": 350,
+  "segundos": 33.5,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# Diferencia entre RAM y VRAM\n\n## Explicación con comparación de la vida diaria\n\nImagina que tu cerebro es como una computadora y que tu día a día implica hacer varias tareas al mismo tiempo.\n\n**La RAM (memoria de acceso aleatorio)** es como el **mesón de tu restaurante**: allí colocas los platos que estás usando activamente, los ingredientes que tienes a mano para cocinar, todo lo que necesitas en este momento para trabajar. Es un espacio de trabajo general donde guardas lo que necesitas con rapidez para cualquier tarea que estés haciendo: navegar, escribir un documento, escuchar música, etc. Cuando apagas el restaurante (apagas la computadora), ese mesón se vacía.\n\n**La VRAM (memoria de video)** es como un **estante especializado justo al lado de tu estufa**, donde colocas únicamente los ingredientes que necesitas para cocinar en ese momento: los condimentos que estás usando, la sartén que tienes agarrada, el plato que estás sirviendo. Está diseñada exclusivamente para el trabajo de la gráfica (procesamiento de imagen y video). Si estás cocinando pizzas, ese estante solo tiene masa para pizza, queso y salsa. No sirve para guardar los postres que estás preparando aparte.\n\nEn resumen, la diferencia es como la diferencia entre un mesón de cocina donde pones todo lo que necesitas para cualquier receta (RAM) y un estante especializado que solo guarda los ingredientes que estás usando para el trabajo específico de cocinar en ese momento (VRAM). La RAM es para todo lo que haces en tu computadora, mientras que la VRAM es exclusivamente para lo que muestra tu pantalla: imágenes, videos y gráficos."
+ },
+ {
+  "pregunta": "¿Qué diferencia hay entre la RAM y la VRAM? Explícalo con una comparación de la vida diaria y termina con un resumen de dos frases.",
+  "tokens": 335,
+  "segundos": 25.8,
+  "fin": "stop",
+  "caracteres_cjk": [
+   "专",
+   "专"
+  ],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# Diferencia entre RAM y VRAM\n\nImagina que tu computadora es como una cocina:\n\nLa **RAM** (memoria de acceso aleatorio) es como la **encimera de tu cocina**: es el espacio donde colocas los ingredientes que estás usando *en este momento* para cocinar. Te permite trabajar rápido con lo que tienes a mano, pero cuando apagas la cocina (apagas la computadora), todo se limpia y se vacía. La RAM maneja todo lo que haces en tu PC: programas abiertos, navegador, documentos, etc.\n\nLa **VRAM** (memoria de video) es como una **tabla de cortar专专 dedicada, diseñada exclusivamente para preparar alimentos**: está justo al lado de la estufa (la GPU), lo que hace que sea mucho más rápida para procesar lo que la cocina necesita en tiempo real. En la computadora, la VRAM almacena y procesa específicamente los datos visuales: texturas, resoluciones, colores de imágenes y video. Es esencial para juegos, edición de video y diseño 3D, porque la GPU necesita acceso instantáneo a esa información gráfica sin tener que pedirla prestada a la RAM general.\n\nEn resumen: La RAM es la memoria general de tu computadora para todo lo que haces, mientras que la VRAM es una memoria especializada y ultrarrápida reservada exclusivamente para que la tarjeta gráfica muestre imágenes y video sin retrasos. Aunque ambas pierden su contenido al apagar el equipo, la VRAM trabaja en equipo con la GPU para que los gráficos se vean fluidos y sin tirones."
+ },
+ {
+  "pregunta": "¿Qué diferencia hay entre la RAM y la VRAM? Explícalo con una comparación de la vida diaria y termina con un resumen de dos frases.",
+  "tokens": 416,
+  "segundos": 31.6,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# Diferencia entre RAM y VRAM\n\n## Explicación\n\n**La RAM (Memoria de Acceso Aleatorio)** es la memoria principal de tu computadora: se encarga de almacenar temporalmente los datos de los programas y procesos que estás usando en este momento (navegador web, documentos abiertos, aplicaciones en segundo plano). Cuando abres un programa, la CPU lo carga desde el disco hacia la RAM para poder trabajar con él rápidamente.\n\n**La VRAM (Video RAM)** es una memoria dedicada exclusivamente a la tarjeta gráfica (GPU). Su función es guardar los píxeles, texturas y frames que se están mostrando en pantalla, permitiendo que la GPU acceda a ellos de manera ultrarrápida sin molestar a la CPU.\n\n## Analogía de la vida diaria\n\nImagina que estás cocinando en una cocina profesional:\n\n- **La RAM** es como la **encimera de la cocina**: es el espacio donde colocas los ingredientes que estás usando activamente para preparar el plato. Mientras más grande sea tu encimera, más ingredientes puedes tener a la mano sin tener que ir a la alacena cada vez.\n\n- **La VRAM** es como un **plato de presentación especial** que está justo frente a ti, diseñado específicamente para emplatar y decorar el plato final con precisión. Solo lo usas para lo que relates en el plato (los gráficos), no para cocinar todo lo demás.\n\nEn resumen: la VRAM es un espacio especializado para que la GPU trabaje con imágenes sin interrumpir a la CPU.\n\n## Resumen en dos frases\n\nLa RAM es la memoria general del sistema que gestiona todos los procesos y aplicaciones que usas simultáneamente, mientras que la VRAM es una memoria exclusiva de la tarjeta gráfica, dedicada a almacenar y procesar imágenes y video de forma rápida. Ambas trabajan juntas, pero cada una tiene un rol claramente separado: una alimenta al cerebro de la computadora y la otra alimenta a sus \"ojos\"."
+ },
+ {
+  "pregunta": "¿Qué diferencia hay entre la RAM y la VRAM? Explícalo con una comparación de la vida diaria y termina con un resumen de dos frases.",
+  "tokens": 345,
+  "segundos": 25.8,
+  "fin": "stop",
+  "caracteres_cjk": [],
+  "palabras_ingles": [],
+  "bucles": [],
+  "respuesta": "# Diferencia entre RAM y VRAM\n\n## Comparación con la vida diaria\n\nImagina que tu cerebro es una computadora y tu día a día involves hacer varias tareas al mismo tiempo: cocinar, hablar por teléfono y ver la televisión.\n\n**La RAM** es como la **mesa de la cocina** donde colocas los ingredientes y utensilios que estás usando en este momento. Mientras más grande sea esa mesa, más cosas puedes tener a la mano sin tener que ir a la alacena cada que necesitas algo nuevo. Cuando apagas la luz (apagas la computadora), todo lo que está sobre la mesa se pierde, por eso la RAM es memoria volatil.\n\n**La VRAM** es como una **pizarra pegada a la estufa** donde dibujaste los pasos de la receta que estás cocinando ahora mismo. Está ahí, pegada directamente al trabajo que estás haciendo (la pantalla/monitores), para que no tengas que estar mirando la receta desde lejos. Es específica para lo que estás viendo en ese momento: imágenes, videos y gráficos.\n\n## Diferencia principal\n\nLa RAM almacena los datos que la CPU necesita mientras trabaja con cualquier tipo de tarea (documentos, programas, navegación). La VRAM, en cambio, está dedicada exclusivamente a gestionar lo que ves en pantalla: texturas, resoluciones y colores de imágenes y video.\n\n## Resumen\n\nLa RAM es la memoria general que tu computadora usa para ejecutar cualquier programa o tarea del día a día, mientras que la VRAM es la memoria especializada que solo se encarga de lo que ves en la pantalla. Una te da velocidad general; la otra te da calidad visual."
+ }
+]

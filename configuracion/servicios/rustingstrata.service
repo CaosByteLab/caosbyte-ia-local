@@ -1,0 +1,7 @@
+[Unit]
+Description=RustingStrata (Qwen4 rápido para chat). Lo enciende y apaga ia-coordinador; no arranca solo.
+
+[Service]
+Environment=STRATA_VK_ATTN_BUDGET=16777216
+ExecStart=%h/.local/rustingstrata/v1.8.5/rustingstrata serve --model ~/.local/share/llama-models/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf --lora ~/.local/share/llama-models/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-V2-DenseOnly.gguf:1.25 --gpu --backend vulkan --ctx 32768 --kv q8 --think false --prefill-cpu --temp 0.7 --top-p 0.85 --top-k 20 --min-p 0.05 --threads 6 --alias qwen4-rapido --auto-unload 900 --addr 127.0.0.1:8083 --no-webui
+Restart=no

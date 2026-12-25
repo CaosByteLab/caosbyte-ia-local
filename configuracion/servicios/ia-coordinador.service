@@ -1,0 +1,10 @@
+[Unit]
+Description=ia-coordinador: puerto 8081 único para la IA local (llama-server :8085 + RustingStrata :8083, uno a la vez en la VRAM)
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/bin/ia-coordinador
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=PolyStrata (Qwen4 Heretic por ROCm, modelo "qwen4-rapido"). Lo enciende y apaga ia-coordinador; no arranca solo.
+
+[Service]
+WorkingDirectory=%h/.local/polystrata/repo/terminal
+ExecStart=%h/.local/polystrata/repo/terminal/.venv/bin/python serve/server.py --engine strata --config %h/.local/polystrata/strata-qwen4-rapido.json --host 127.0.0.1 --port 8083 --no-api-key --offline
+Restart=no

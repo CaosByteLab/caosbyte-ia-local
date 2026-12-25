@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #282c34;
+            margin: 0;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        canvas {
+            border: 5px solid #61dafb;
+            background-color: #1e272e;
+        }
+        #score {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        #game-over-message {
+            display: none;
+            font-size: 2em;
+            color: #ff6b6b;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="score">Puntuación: 0</div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div id="game-over-message">¡GAME OVER! Presiona ESPACIO para reiniciar.</div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const gameOverMessage = document.getElementById('game-over-message');
+
+        // Configuración del juego
+        const TILE_SIZE = 20;
+        const GRID_SIZE = 20; // 400 / 20
+        let snake = [{ x: 10, y: 10 }];
+        let food = {};
+        let dx = 1; // Dirección inicial: derecha
+        let dy = 0;
+        let score = 0;
+        let gameSpeed = 150; // Velocidad en ms
+        let gameLoop;
+        let isGameOver = false;
+        let canChangeDirection = true; // Evita giros dobles inmediatos
+
+        function initializeGame() {
+            snake = [{ x: 10, y: 10 }];
+            dx = 1;
+            dy = 0;
+            score = 0;
+            gameSpeed = 150;
+            isGameOver = false;
+            scoreDisplay.textContent = 'Puntuación: 0';
+            gameOverMessage.style.display = 'none';
+            
+            // Generar nueva comida
+            generateFood();
+            
+            // Iniciar el bucle del juego
+            if (gameLoop) clearInterval(gameLoop);
+            gameLoop = setInterval(gameTick, gameSpeed);
+            document.addEventListener('keydown', handleKeyPress);
+        }
+
+        function generateFood() {
+            let newFood;
+            do {
+                newFood = {
+                    x: Math.floor(Math.random() * GRID_SIZE),
+                    y: Math.floor(Math.random() * GRID_SIZE)
+                };
+            } while (snake.some(segment => segment.x === newFood.x && segment.y === newFood.y));
+            food = newFood;
+        }
+
+        function draw() {
+            // Limpiar canvas
+            ctx.fillStyle = '#1e272e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar comida
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillRect(food.x * TILE_SIZE, food.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+
+            // Dibujar serpiente
+            ctx.fillStyle = '#61dafb';
+            snake.forEach((segment, index) => {
+                // La cabeza es ligeramente diferente para visibilidad
+                ctx.fillStyle = index === 0 ? '#4a90e2' : '#61dafb';
+                ctx.fillRect(segment.x * TILE_SIZE, segment.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+            });
+            
+            scoreDisplay.textContent = `Puntuación: ${score}`;
+        }
+
+        function moveSnake() {
+            // Crear la nueva cabeza
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+            
+            // Añadir la nueva cabeza al inicio
+            snake.unshift(head);
+
+            // Comprobar colisión con comida
+            if (head.x === food.x && head.y === food.y) {
+                score += 10;
+                generateFood(); // Nueva comida
+                // No eliminamos la cola, haciendo que crezca
+            } else {
+                // Si no comió, eliminar la cola
+                snake.pop();
+            }
+        }
+
+        function checkCollision() {
+            const head = snake[0];
+
+            // 1. Colisión con paredes
+            const hitWall = head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE;
+
+            // 2. Colisión consigo misma (empezando desde el segmento 1)
+            const hitSelf = snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y);
+
+            return hitWall || hitSelf;
+        }
+
+        function gameTick() {
+            if (isGameOver) return;
+
+            moveSnake();
+
+            if (checkCollision()) {
+                isGameOver = true;
+                clearInterval(gameLoop);
+                gameOverMessage.style.display = 'block';
+                document.removeEventListener('keydown', handleKeyPress); // Detener listeners
+            } else {
+                draw();
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (isGameOver && e.key === ' ') {
+                initializeGame();
+                return;
+            }
+
+            // Solo permitir cambio de dirección si no estamos en un ciclo inmediato
+            if (canChangeDirection) {
+                switch (e.key) {
+                    case 'ArrowUp':
+                    case 'w':
+                        if (dy !== 1) { dx = 0; dy = -1; } break;
+                    case 'ArrowDown':
+                    case 's':
+                        if (dy !== -1) { dx = 0; dy = 1; } break;
+                    case 'ArrowLeft':
+                    case 'a':
+                        if (dx !== 1) { dx = -1; dy = 0; } break;
+                    case 'ArrowRight':
+                    case 'd':
+                        if (dx !== -1) { dx = 1; dy = 0; } break;
+                    case ' ': // Espacio para reiniciar
+                        if (isGameOver) {
+                            initializeGame();
+                        }
+                        break;
+                }
+                // Prevenir múltiples cambios en un solo evento
+                canChangeDirection = false; 
+            }
+        }
+
+        // Manejar liberación de tecla para permitir cambio de dirección
+        document.addEventListener('keyup', () => {
+            canChangeDirection = true;
+        });
+
+
+        // Inicializar el juego al cargar
+        initializeGame();
+    </script>
+</body>
+</html>

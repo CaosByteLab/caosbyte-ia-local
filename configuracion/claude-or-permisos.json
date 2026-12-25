@@ -1,0 +1,28 @@
+{
+ "permissions": {
+  "defaultMode": "acceptEdits",
+  "allow": [
+   "Read",
+   "Edit",
+   "Write",
+   "Glob",
+   "Grep",
+   "Bash(ls:*)",
+   "Bash(cat:*)",
+   "Bash(git:*)",
+   "Bash(npm:*)",
+   "Bash(node:*)",
+   "Bash(python:*)",
+   "Bash(python3:*)",
+   "Bash(mkdir:*)"
+  ],
+  "deny": [
+   "Bash(git push --force:*)",
+   "Bash(git push -f:*)",
+   "Bash(git reset --hard:*)",
+   "Bash(git clean:*)",
+   "Read(~/.config/openrouter/**)",
+   "Read(~/.ssh/**)"
+  ]
+ }
+}

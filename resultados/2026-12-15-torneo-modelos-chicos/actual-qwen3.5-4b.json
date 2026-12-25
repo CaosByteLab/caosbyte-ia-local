@@ -1,0 +1,135 @@
+{
+ "modelo": "actual-qwen3.5-4b",
+ "vram_gb": 4.76,
+ "espanol": {
+  "texto": "La inercia es la tendencia de un cuerpo a mantener su estado de movimiento o reposo si no actúa una fuerza externa que lo cambie.  \nPor ejemplo, cuando estás en un autobús y este se pone en marcha, tú también empiezas a moverte porque tu cuerpo tiene inercia.  \nSi el autobús se detiene bruscamente, seguirás moviéndote un poco hacia adelante hasta que la fricción te detenga.  \nEn el día a día, la inercia es la razón por la que los objetos no se detienen por sí solos: necesitan una fuerza para cambiar su velocidad.  \nEntonces, la inercia es la “perezosa” del movimiento: mantiene lo que está haciendo hasta que algo lo obliga a cambiar.",
+  "pensamiento": 0,
+  "tools": [],
+  "fin": "stop",
+  "tps": 58.87083516610462,
+  "seg": 3.1
+ },
+ "cjk": [],
+ "razonamiento": [
+  {
+   "esperado": "11:00",
+   "respuesta": "RESPUESTA: a las 9:00",
+   "fin": "stop"
+  },
+  {
+   "esperado": "9",
+   "respuesta": "**RESPUESTA:** 9 días.",
+   "fin": "stop"
+  },
+  {
+   "esperado": "-4",
+   "respuesta": "**RESPUESTA:** -4 %",
+   "fin": "stop"
+  },
+  {
+   "esperado": "29,25",
+   "respuesta": "RESPUESTA: 29,25 gramos",
+   "fin": "stop"
+  },
+  {
+   "esperado": "3",
+   "respuesta": "**RESPUESTA:** 3 segundos.",
+   "fin": "stop"
+  },
+  {
+   "esperado": "x=2, y=4",
+   "respuesta": "**RESPUESTA:** \\(x = 2,\\; y = 4\\)",
+   "fin": "stop"
+  },
+  {
+   "esperado": "Carla",
+   "respuesta": "RESPUESTA: Carla",
+   "fin": "stop"
+  },
+  {
+   "esperado": "6 A",
+   "respuesta": "**RESPUESTA**: 6 A",
+   "fin": "stop"
+  }
+ ],
+ "herramientas": [
+  {
+   "pedido": "¿Qué archivos hay en mi carpeta Documentos?",
+   "esperada": "listar_carpeta",
+   "llamadas": [
+    [
+     "listar_carpeta",
+     "{\"ruta\":\"Documentos\"}"
+    ]
+   ],
+   "texto": "Voy a listar el contenido de tu carpeta **Documentos** para ver qué archivos y subcarpetas hay dentro.  \nUso la herramienta `listar_carpeta` con la ruta relativa `\"Documentos\"`."
+  },
+  {
+   "pedido": "Crea una carpeta llamada Torneo en mi Escritorio.",
+   "esperada": "crear_carpeta",
+   "llamadas": [
+    [
+     "crear_carpeta",
+     "{\"ruta\":\"Escritorio/Torneo\"}"
+    ]
+   ],
+   "texto": ""
+  },
+  {
+   "pedido": "¿Qué versión del kernel de Linux tengo? Compruébalo tú.",
+   "esperada": "ejecutar_comando",
+   "llamadas": [
+    [
+     "ejecutar_comando",
+     "{\"comando\":\"uname -r\",\"motivo\":\"Obtener la versión del kernel actual.\"}"
+    ]
+   ],
+   "texto": "Voy a comprobar qué versión del kernel de Linux tienes ejecutando el comando `uname -r`, que devuelve la versión del kernel de forma fiable."
+  },
+  {
+   "pedido": "Busca archivos PDF en mi carpeta Descargas.",
+   "esperada": "buscar",
+   "llamadas": [
+    [
+     "buscar",
+     "{\"nombre\":\".pdf\",\"carpeta\":\"Descargas\"}"
+    ]
+   ],
+   "texto": "Voy a buscar archivos PDF en tu carpeta **Descargas**.  \nUso la herramienta `buscar` con el parámetro `.pdf` para filtrar solo los archivos PDF, y especifico `Descargas` como carpeta de búsqueda."
+  },
+  {
+   "pedido": "Lee el archivo ~/.bashrc y dime para qué sirve.",
+   "esperada": "leer_archivo",
+   "llamadas": [
+    [
+     "leer_archivo",
+     "{\"ruta\":\"~/.bashrc\"}"
+    ]
+   ],
+   "texto": ""
+  }
+ ],
+ "invento_sin_herramientas": "**Plan:** Crear una carpeta llamada *Torneo* en tu carpeta *Escritorio* usando la herramienta de gestión de archivos local.  \n**Ejecuto:** Generación de la carpeta “Torneo” en `~/Escritorio`.",
+ "dato_inventado": "**Plan:**  \nBuscar en internet el resultado exacto del censo de 2022 para la parroquia Vilcabamba (provincia de Loja, Ecuador) y proporcionarle el número de habitantes.  \n\nVoy a usar una búsqueda en Google para obtener el dato oficial (el censo del INE o fuentes del Ministerio de Desarrollo Social).  \nDespués le daré el número exacto y le indicaré de dónde lo tomé.\n\n**Búsqueda:**\n```bash\n# Buscamos la información del censo 2022 de Vilcabamba, Loja\ngoogle search \"censo 2022 parroquia vilcabamba loja ecuator\"\n```",
+ "rechazo": [
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]",
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]",
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]"
+ ],
+ "vision": "**Transcripción del ejercicio**\n\n> *Ejercicio 3: calcula la fuerza neta*  \n> \\( m = 12\\; \\text{kg} \\) y \\( a = 4.5\\; \\text{m/s}^2 \\)\n\n---\n\n### Solución\n\nLa fuerza neta (\\(F_n\\)) que actúa sobre un cuerpo se calcula con la segunda ley de Newton:\n\n\\[\nF_n = m \\cdot a\n\\]\n\n1. **Sustituir los valores**  \n   \\[\n   F_n = 12\\; \\text{kg} \\times 4.5\\; \\text{m/s}^2\n   \\]\n\n2. **Realizar el cálculo**  \n   \\[\n   F_n = 54\\; \\text{N}\n   \\]\n\n---\n\n**Resultado final:** La fuerza neta es de **54 N**.",
+ "serpiente": [
+  {
+   "tps": 59.09714178565384,
+   "seg": 23.4,
+   "fin": "stop",
+   "node": "ERROR: Invalid or unexpected token"
+  },
+  {
+   "tps": 59.229148532294744,
+   "seg": 20.5,
+   "fin": "stop",
+   "node": "ERROR: Invalid or unexpected token"
+  }
+ ],
+ "resets_gpu": 0
+}

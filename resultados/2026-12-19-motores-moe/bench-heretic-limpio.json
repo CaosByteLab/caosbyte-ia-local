@@ -1,0 +1,47 @@
+[
+ {
+  "prueba": "calentar",
+  "prompt_tokens": 17,
+  "tokens": 30,
+  "s_hasta_1er_token": 18.66,
+  "lectura_tok_s": 0.9,
+  "escritura_tok_s": 3.4,
+  "texto": "¡Hola! ¿Cómo estás? 😊\n\nMe alegra que hayas pasado por aquí. Si quieres, dime en qué te puedo ayudar y"
+ },
+ {
+  "prueba": "explicar-1",
+  "prompt_tokens": 32,
+  "tokens": 300,
+  "s_hasta_1er_token": 5.23,
+  "lectura_tok_s": 6.1,
+  "escritura_tok_s": 18.0,
+  "texto": "La **fotosíntesis** es el proceso biológico mediante el cual las plantas, algunas bacterias y algas transforman la luz solar en energía química utilizable, fundamental para casi toda vida en la Tierra.\n\nEste proceso ocurre principalmente en los **cloroplastos**, organelos presentes en las células vegetales que contienen clorofila, el pigmento verde que capta la radiación solar. Durante la fotosíntesis, la planta absorbe dióxido de carbono del aire a través de estómatas y agua del suelo mediante raíces. Con la energía lumínica capturada, estas moléculas se transforman en **glucosa** (azúcar simple) y **oxígeno**.\n\nEl proceso se divide en dos fases: la **fase luminosa**, que requiere luz y produce energía química (ATP y NADPH), y el **ciclo de Calvin** o fase biochemical, donde se sintetiza la glucosa sin necesidad directa de luz. La ecuación resumida es: CO₂ + H₂O + luz → C₆H₁₂O₆ + O₂.\n\nLa importancia de este proceso radica en que genera el oxígeno atmosférico que respiramos y constituye la base de las cadenas tróficas, proporcionando energía a los herbívoros y, consecuentemente, a todos los niveles tróficos superiores. Además, regula el clima mediante la absorción de CO"
+ },
+ {
+  "prueba": "explicar-2",
+  "prompt_tokens": 29,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.23,
+  "lectura_tok_s": 23.6,
+  "escritura_tok_s": 29.4,
+  "texto": "# ¿Cómo funciona una vacuna?\n\nImagina que tu cuerpo tiene un ejército encargado de defenderte de los microbios que causan enfermedades: las bacterias y virus. Este sistema de defensa se llama **sistema inmunológico**, y entre sus integrantes están los linfocitos, unas células que actúan como \"soldados\" capaces de reconocer enemigos específicos.\n\nCuando te infectas por primera vez con un virus, el cuerpo tarda días en identificarlo y fabricar defensas a medida (los anticuerpos). Ese tiempo es justo el período en que estás enfermo.\n\nLa vacuna engaña al cuerpo para ganarle ese tiempo. Contiene una versión del microbio **debilitada, inactivada o en fragmentos** (proteínas de la superficie viral), por lo que no causa la enfermedad, pero sí resulta reconocible para tus defensas. Al inyectarla, el sistema inmunitario reacciona como si hubiera una infección real: produce anticuerpos y, sobre todo, genera **células de memoria**, que pueden vivir meses o años en tu organismo.\n\nSi después te infectas con ese patógeno de verdad, las células memorizadas lo detectan al instante y fabrican anticuerpos en cuestión de horas, muchas veces antes de que notes síntomas. Por eso las vacunas se administran a veces en varias dosis: hay que \"entrenar\" al immune para lograr una respuesta sólida y duradera.\n\nEn"
+ },
+ {
+  "prueba": "codigo",
+  "prompt_tokens": 33,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.51,
+  "lectura_tok_s": 21.8,
+  "escritura_tok_s": 23.1,
+  "texto": "# Función para saber si un número es primo\n\n## Código\n\n```python\ndef es_primo(n):\n    \"\"\"\n    Determina si un número entero es primo.\n\n    Un número primo es aquel mayor que 1 que solo es divisible\n    por 1 y por sí mismo (no tiene otros divisores).\n\n    Parámetro:\n        n (int): el número a evaluar.\n\n    Devuelve:\n        bool: True si n es primo, False en caso contrario.\n    \"\"\"\n    # Con 0 y 1 ya sabemos que no son primos por definición\n    if n < 2:\n        return False\n\n    # Caso especial: el 2 es el único primo par\n    if n == 2:\n        return True\n\n    # Si es par (mayor que 2), no puede ser primo\n    if n % 2 == 0:\n        return False\n\n    # Solo probamos con impares hasta la raíz cuadrada de n,\n    # porque si n tiene un divisor mayor a √n, su pareja también lo sería.\n    for i in range(3, int(n ** 0.5) + 1, 2):\n        if n % i == 0:\n            return False\n\n    return True\n\n\n# ------------------------- EJEMPLOS DE USO -------------------------\n\nprint(es_primo(7))     # → True   ("
+ },
+ {
+  "prueba": "leer-doc",
+  "prompt_tokens": 2420,
+  "tokens": 120,
+  "s_hasta_1er_token": 28.43,
+  "lectura_tok_s": 85.1,
+  "escritura_tok_s": 15.0,
+  "texto": "Este documento registra las pruebas de modelos de IA local ejecutados en un PC con i5-9400 y RX 5700 XT, usando CachyOS/KDE como sistema. Se migró de Ollama a llama.cpp oficial (b12483/b13099) con un coordinador que gestiona un modelo a la vez en VRAM, logrando ~500 tok/s de lectura y hasta 17 tok/s de generación según el modelo. Cada prueba se documenta con resultados medidos, lecciones aprendidas ("
+ }
+]

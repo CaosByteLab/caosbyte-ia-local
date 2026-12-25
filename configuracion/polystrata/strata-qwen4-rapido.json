@@ -1,0 +1,35 @@
+{
+ "exe": "~/.local/polystrata/app/strata-poly",
+ "args": [
+  "--model",
+  "~/.local/share/llama-models/qwen4-35b-a3b-heretic/Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf",
+  "--max-context",
+  "32768",
+  "--expert-profile",
+  "~/.local/polystrata/app/profiles/qwen4exp-40x256.prof",
+  "--kv",
+  "q8_0",
+  "--kv-whole",
+  "--vram-reserve-mib",
+  "768",
+  "--max-vram-mib",
+  "6200",
+  "--threads",
+  "6"
+ ],
+ "cwd": "~/.local/polystrata/repo/terminal",
+ "tokenizer": "~/.local/polystrata/packs/qwen4-heretic-iq3/tokenizer",
+ "model_name": "qwen4-rapido",
+ "display_name": "Qwen4 rápido (PolyStrata)",
+ "arch": "qwen4exp",
+ "log": "~/.local/polystrata/strata-qwen4-rapido.log",
+ "lib_dirs": [
+  "~/.local/polystrata/app/rocm/lib"
+ ],
+ "port": 8083,
+ "backend": "hip",
+ "gpu": 0,
+ "gpus_asked": true,
+ "reasoning_effort": "none",
+ "idle_unload_s": 900
+}

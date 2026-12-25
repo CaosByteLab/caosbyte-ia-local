@@ -1,0 +1,90 @@
+[vigilante] reinicios de GPU hoy antes de empezar: 0. Ejecutando: .venv/bin/python serve/server.py --engine strata --config /mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/strata-qwen4-heretic.json --host 127.0.0.1 --port 8082 --no-api-key --offline
+loading the model (the first start takes a minute or two) ...
+[strata] effort_position end: a request's non-default reasoning effort goes right before the answer, so changing it keeps the cached conversation
+[strata] starting the engine: reading the model's weights ...
+[strata] note: 928 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.2 GB less, a few % of speed)
+[strata] thinking level: none (reasoning_effort in the config; a request, or the settings shared with other apps, can set its own)
+ready: http://127.0.0.1:8082/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 32768 tokens)
+       Monitor: http://127.0.0.1:8082/ in a browser; close this window to stop the model
+[strata] reading the prompt: 17 of 17 tokens, 1 s so far
+[strata] answering: 15 of max 30 tokens, 14.6 tok/s, 2 s
+[strata] done: 30 tokens in 3 s (16.0 tok/s) (length, cancel=False), expert cache 69.8% hit
+[strata] reading the prompt: 32 of 32 tokens, 1 s so far
+[strata] answering: 9 of max 300 tokens, 8.7 tok/s, 2 s
+[strata] answering: 33 of max 300 tokens, 16.0 tok/s, 3 s
+[strata] answering: 60 of max 300 tokens, 19.3 tok/s, 4 s
+[strata] answering: 89 of max 300 tokens, 21.6 tok/s, 5 s
+[strata] answering: 111 of max 300 tokens, 21.6 tok/s, 6 s
+[strata] answering: 133 of max 300 tokens, 21.6 tok/s, 7 s
+[strata] answering: 153 of max 300 tokens, 21.3 tok/s, 8 s
+[strata] answering: 177 of max 300 tokens, 21.6 tok/s, 9 s
+[strata] answering: 203 of max 300 tokens, 22.1 tok/s, 10 s
+[strata] answering: 229 of max 300 tokens, 22.4 tok/s, 11 s
+[strata] answering: 252 of max 300 tokens, 22.5 tok/s, 12 s
+[strata] answering: 274 of max 300 tokens, 22.4 tok/s, 13 s
+[strata] answering: 300 of max 300 tokens, 22.6 tok/s, 14 s
+[strata] done: 300 tokens in 14 s (22.6 tok/s) (length, cancel=False), expert cache 87.6% hit
+[strata] answering: 3 of max 300 tokens, 12.0 tok/s, 1 s
+[strata] answering: 23 of max 300 tokens, 20.1 tok/s, 2 s
+[strata] answering: 43 of max 300 tokens, 19.6 tok/s, 3 s
+[strata] answering: 65 of max 300 tokens, 20.3 tok/s, 4 s
+[strata] answering: 87 of max 300 tokens, 20.5 tok/s, 5 s
+[strata] answering: 107 of max 300 tokens, 20.3 tok/s, 6 s
+[strata] answering: 125 of max 300 tokens, 19.8 tok/s, 7 s
+[strata] answering: 144 of max 300 tokens, 19.7 tok/s, 8 s
+[strata] answering: 161 of max 300 tokens, 19.3 tok/s, 9 s
+[strata] answering: 181 of max 300 tokens, 19.3 tok/s, 10 s
+[strata] answering: 201 of max 300 tokens, 19.3 tok/s, 11 s
+[strata] answering: 217 of max 300 tokens, 18.9 tok/s, 12 s
+[strata] answering: 234 of max 300 tokens, 18.7 tok/s, 13 s
+[strata] answering: 251 of max 300 tokens, 18.6 tok/s, 14 s
+[strata] answering: 271 of max 300 tokens, 18.6 tok/s, 16 s
+[strata] answering: 291 of max 300 tokens, 18.7 tok/s, 17 s
+[strata] done: 300 tokens in 17 s (18.7 tok/s) (length, cancel=False), expert cache 89.7% hit
+[strata] reading the prompt: 17 of 33 tokens, 1 s so far
+[strata] answering: 16 of max 300 tokens, 15.5 tok/s, 2 s
+[strata] answering: 29 of max 300 tokens, 14.1 tok/s, 3 s
+[strata] answering: 44 of max 300 tokens, 14.3 tok/s, 4 s
+[strata] answering: 58 of max 300 tokens, 14.1 tok/s, 5 s
+[strata] answering: 74 of max 300 tokens, 14.3 tok/s, 7 s
+[strata] answering: 87 of max 300 tokens, 14.0 tok/s, 8 s
+[strata] answering: 104 of max 300 tokens, 14.3 tok/s, 9 s
+[strata] answering: 119 of max 300 tokens, 14.4 tok/s, 10 s
+[strata] answering: 132 of max 300 tokens, 14.2 tok/s, 11 s
+[strata] answering: 148 of max 300 tokens, 14.4 tok/s, 12 s
+[strata] answering: 165 of max 300 tokens, 14.5 tok/s, 13 s
+[strata] answering: 179 of max 300 tokens, 14.4 tok/s, 14 s
+[strata] answering: 196 of max 300 tokens, 14.6 tok/s, 15 s
+[strata] answering: 212 of max 300 tokens, 14.6 tok/s, 16 s
+[strata] answering: 227 of max 300 tokens, 14.6 tok/s, 17 s
+[strata] answering: 242 of max 300 tokens, 14.6 tok/s, 18 s
+[strata] answering: 258 of max 300 tokens, 14.6 tok/s, 19 s
+[strata] answering: 274 of max 300 tokens, 14.7 tok/s, 20 s
+[strata] answering: 288 of max 300 tokens, 14.6 tok/s, 21 s
+[strata] done: 300 tokens in 22 s (14.7 tok/s) (length, cancel=False), expert cache 73.9% hit
+[strata] reading the prompt: 60 of 2,420 tokens, 11 s so far
+[strata] reading the prompt: 241 of 2,420 tokens, 12 s so far
+[strata] reading the prompt: 483 of 2,420 tokens, 14 s so far
+[strata] reading the prompt: 665 of 2,420 tokens, 16 s so far
+[strata] reading the prompt: 907 of 2,420 tokens, 18 s so far
+[strata] reading the prompt: 1,149 of 2,420 tokens, 19 s so far
+[strata] reading the prompt: 1,330 of 2,420 tokens, 21 s so far
+[strata] reading the prompt: 1,572 of 2,420 tokens, 23 s so far
+[strata] reading the prompt: 1,814 of 2,420 tokens, 25 s so far
+[strata] reading the prompt: 1,995 of 2,420 tokens, 26 s so far
+[strata] reading the prompt: 2,116 of 2,420 tokens, 27 s so far
+[strata] reading the prompt: 2,237 of 2,420 tokens, 29 s so far
+[strata] reading the prompt: 2,358 of 2,420 tokens, 30 s so far
+[strata] answering: 12 of max 120 tokens, 11.1 tok/s, 32 s
+[strata] answering: 24 of max 120 tokens, 11.3 tok/s, 33 s
+[strata] answering: 39 of max 120 tokens, 12.0 tok/s, 34 s
+[strata] answering: 52 of max 120 tokens, 12.0 tok/s, 35 s
+[strata] answering: 69 of max 120 tokens, 12.8 tok/s, 36 s
+[strata] answering: 78 of max 120 tokens, 12.0 tok/s, 37 s
+[strata] answering: 91 of max 120 tokens, 12.1 tok/s, 38 s
+[strata] answering: 102 of max 120 tokens, 11.9 tok/s, 39 s
+[strata] answering: 117 of max 120 tokens, 12.2 tok/s, 41 s
+[strata] done: 120 tokens in 41 s (12.0 tok/s) (length, cancel=False), expert cache 66.0% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

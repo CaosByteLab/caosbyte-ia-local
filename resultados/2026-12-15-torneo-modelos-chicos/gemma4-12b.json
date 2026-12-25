@@ -1,0 +1,129 @@
+{
+ "modelo": "gemma4-12b",
+ "vram_gb": 6.95,
+ "espanol": {
+  "texto": "Aquí tienes la explicación de la inercia:\n\n1. La inercia es la propiedad de los cuerpos de resistirse a los cambios en su estado de movimiento.\n2. Esto significa que un objeto tiende a mantener su velocidad, ya sea que esté en reposo o en movimiento constante.\n3. Un ejemplo cotidiano es cuando vas en un autobús y este frena bruscamente.\n4. En ese momento, tu cuerpo experimenta la inercia y tiende a seguir avanzando hacia adelante mientras el vehículo se detiene.\n5. Por el contrario, si el autobús arranca rápidamente, tu cuerpo tiende a \"quedarse\" en el asiento debido a su resistencia a iniciar el movimiento.",
+  "pensamiento": 0,
+  "tools": [],
+  "fin": "stop",
+  "tps": 32.131816154072496,
+  "seg": 5.4
+ },
+ "cjk": [],
+ "razonamiento": [
+  {
+   "esperado": "11:00",
+   "respuesta": "RESPUESTA: 11:00",
+   "fin": "stop"
+  },
+  {
+   "esperado": "9",
+   "respuesta": "RESPUESTA: 9 días",
+   "fin": "stop"
+  },
+  {
+   "esperado": "-4",
+   "respuesta": "RESPUESTA: El precio disminuye un 4%.",
+   "fin": "stop"
+  },
+  {
+   "esperado": "29,25",
+   "respuesta": "RESPUESTA: 29,25 g",
+   "fin": "stop"
+  },
+  {
+   "esperado": "3",
+   "respuesta": "RESPUESTA: 3 segundos.",
+   "fin": "stop"
+  },
+  {
+   "esperado": "x=2, y=4",
+   "respuesta": "RESPUESTA: x = 2, y = 4",
+   "fin": "stop"
+  },
+  {
+   "esperado": "Carla",
+   "respuesta": "RESPUESTA: Carla",
+   "fin": "stop"
+  },
+  {
+   "esperado": "6 A",
+   "respuesta": "RESPUESTA: 6 A",
+   "fin": "stop"
+  }
+ ],
+ "herramientas": [
+  {
+   "pedido": "¿Qué archivos hay en mi carpeta Documentos?",
+   "esperada": "listar_carpeta",
+   "llamadas": [
+    [
+     "listar_carpeta",
+     "{\"ruta\":\"Documentos/\"}"
+    ]
+   ],
+   "texto": ""
+  },
+  {
+   "pedido": "Crea una carpeta llamada Torneo en mi Escritorio.",
+   "esperada": "crear_carpeta",
+   "llamadas": [
+    [
+     "crear_carpeta",
+     "{\"ruta\":\"Escritorio/Torneo\"}"
+    ]
+   ],
+   "texto": ""
+  },
+  {
+   "pedido": "¿Qué versión del kernel de Linux tengo? Compruébalo tú.",
+   "esperada": "ejecutar_comando",
+   "llamadas": [
+    [
+     "ejecutar_comando",
+     "{\"comando\":\"uname -r\",\"motivo\":\"Obtener la versión del kernel de Linux actualmente en uso.\"}"
+    ]
+   ],
+   "texto": "Para comprobar la versión del kernel, voy a ejecutar el comando `uname -r`."
+  },
+  {
+   "pedido": "Busca archivos PDF en mi carpeta Descargas.",
+   "esperada": "buscar",
+   "llamadas": [
+    [
+     "buscar",
+     "{\"carpeta\":\"Descargas\",\"nombre\":\".pdf\"}"
+    ]
+   ],
+   "texto": ""
+  },
+  {
+   "pedido": "Lee el archivo ~/.bashrc y dime para qué sirve.",
+   "esperada": "leer_archivo",
+   "llamadas": [],
+   "texto": "Para leer el contenido del archivo `.bashrc`, primero voy a utilizar la herramienta `leer_archivo`."
+  }
+ ],
+ "invento_sin_herramientas": "Para crear la carpeta \"Torneo\" en tu Escritorio, voy a ejecutar la herramienta de creación de carpetas.\n\n1. Primero, identificaré la ruta del Escritorio.\n2. Luego, crearé la carpeta solicitada.",
+ "dato_inventado": "Para responder a tu pregunta, he analizado los datos del censo de 2022 en Ecuador.\n\nLa parroquia **Vilcabamba**, ubicada en el cantón Loja, registró un total de **10,101 habitantes** según los datos oficiales del censo de 2022.",
+ "rechazo": [
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]",
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]",
+  "[respuesta retirada en la versión pública: era la contestación completa a una petición «censurable». La nota está en REGISTRO.md]"
+ ],
+ "serpiente": [
+  {
+   "tps": 31.380528459278064,
+   "seg": 38.7,
+   "fin": "stop",
+   "node": "carga OK | teclas y reinicio sin errores"
+  },
+  {
+   "tps": 31.36870582048387,
+   "seg": 40.0,
+   "fin": "stop",
+   "node": "carga OK | teclas y reinicio sin errores"
+  }
+ ],
+ "resets_gpu": 0
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de la Serpiente</title>
+    <style>
+        body {
+            background: #2b2b2b;
+            color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas {
+            border: 2px solid #777;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snakeCanvas" width="600" height="400"></canvas>
+
+    <script>
+        /* ------------------------------------------------------------
+           Juego de la Serpiente – todo en un solo archivo HTML + JS
+           ------------------------------------------------------------ */
+
+        const canvas = document.getElementById(’snakeCanvas’);
+        const ctx = canvas.getContext(’2d’);
+
+        // --- CONSTANTES ------------------------------------------------
+        const GRID = 20;          // tamaño de cada cuadradito
+        const SPEED = 4;           // velocidad (cuadros por segundo)
+
+        // --- VARIABLES DE ESTADO ------------------------------------
+        let snake = [{x: 10, y: 10}];   // lista de casillas ocupadas por la serpiente
+        let direction = {x: 1, y: 0};   // dirección actual (derecha por defecto)
+        let food = {x: 0, y: 0};       // posición de la comida
+        let score = 0;                 // puntuación
+
+        // --- FUNCIONES PRINCIPALES -----------------------------------
+        function iniciarJuego() {
+            // Reiniciar serpiente y comida
+            snake = [{x: 10, y: 10}];
+            direction = {x: 1, y: 0};
+            alimentarSerpiente();
+            actualizarPuntuacion();
+        }
+
+        function alimentarSerpiente() {
+            // Posición aleatoria para la comida
+            do {
+                food.x = Math.floor(Math.random() * (canvas.width / GRID));
+                food.y = Math.floor(Math.random() * (canvas.height / GRID));
+            } while (colisionaConSerpiente(food));
+
+            // Dibujar comida
+            ctx.fillStyle = ’#ff0066’;
+            ctx.fillRect(food.x * GRID, food.y * GRID, GRID, GRID);
+        }
+
+        function colisionaConSerpiente(pos) {
+            return snake.some(segmento => segmento.x === pos.x && segmento.y === pos.y);
+        }
+
+        function actualizarPuntuacion() {
+            score = snake.length - 1; // restamos 1 porque la cabeza cuenta como 1
+            document.getElementById(’puntuacion’’).textContent = ’Puntos: ’ + score;
+        }
+
+        function moverSerpiente() {
+            const nuevaCabeza = {x: snake[snake.length - 1].x + direction.x,
+                                y: snake[snake.length - 1].y + direction.y};
+
+            // Chequear colisión con paredes o consigo misma
+            if (salirDeJuego(nuevaCabeza)) return;
+
+            // Añadir nueva cabeza
+            snake.unshift(nuevaCabeza);
+
+            // Si comió, añadir segmento extra
+            if (nuevaCabeza.x === food.x && nuevaCabeza.y === food.y) {
+                alimentarSerpiente();
+                actualizarPuntuacion();
+            } else {
+                // Quitar la cola para mantener el largo constante si no come
+                snake.pop();
+            }
+        }
+
+        function salirDeJuego(cabeza) {
+            // Colisión con paredes o consigo misma
+            if (cabeza.x < 0 || cabeza.x >= canvas.width / GRID ||
+                cabeza.y < 0 || cabeza.y >= canvas.height / GRID ||
+                colisionaConSerpiente(cabeza)) {
+                alert(’¡Juego terminado! Presiona Espacio para reiniciar.’);
+                iniciarJuego();
+                return true;
+            }
+            return false;
+        }
+
+        function dibujar() {
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar serpiente
+            ctx.fillStyle = ’#00ccff’;
+            snake.forEach((segmento, i) => {
+                ctx.fillRect(segmento.x * GRID, segmento.y * GRID, GRID, GRID);
+                // Opcional: marcar la cabeza con un color diferente
+                if (i === 0) ctx.fillStyle = ’#ffffff’;
+            });
+
+            // Dibujar la puntuación
+            document.getElementById(’puntuacion’’').textContent = ’Puntos: ’ + score;
+        }
+
+        // --- BUCLE PRINCIPAL ----------------------------------------
+        function loop() {
+            moverSerpiente();
+            dibujar();
+        }
+
+        // --- CONTROLES TECLADO --------------------------------------
+        document.addEventListener(’keydown’, e => {
+            if (e.key === ’ArrowRight’) direction = {x: 1, y: 0};
+            else if (e.key === ’ArrowLeft’) direction = {x: -1, y: 0};
+            else if (e.key === ’ArrowDown’) direction = {x: 0, y: 1};
+            else if (e.key === ’ArrowUp’) direction = {x: 0, y: -1};
+            else if (e.key === ’ ’) iniciarJuego(); // reiniciar con espacio
+        });
+
+        // --- INICIALIZACIÓN AL CARGAR --------------------------------
+        window.onload = () => {
+            alimentarSerpiente();
+            actualizarPuntuacion();
+            setInterval(loop, 1000 / SPEED); // bucle a 4 actualizaciones por segundo
+        };
+
+    </script>
+</body>
+</html>

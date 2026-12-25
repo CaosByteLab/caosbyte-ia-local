@@ -1,0 +1,34 @@
+{
+ "exe": "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/app/strata-poly",
+ "args": [
+  "--model",
+  "/mnt/nuevovol/IA Local/modelos-llm/qwen4-35b-a3b-unsloth-iq4xs/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "--max-context",
+  "32768",
+  "--expert-profile",
+  "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/app/profiles/qwen4exp-iq4xs.prof",
+  "--kv",
+  "q8_0",
+  "--kv-whole",
+  "--vram-reserve-mib",
+  "768",
+  "--max-vram-mib",
+  "6400",
+  "--threads",
+  "6"
+ ],
+ "cwd": "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/repo/terminal",
+ "tokenizer": "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/packs/qwen4-unsloth-iq4xs/tokenizer",
+ "model_name": "qwen4-polystrata-iq4xs",
+ "display_name": "Qwen4 35B Unsloth IQ4_XS (PolyStrata)",
+ "arch": "qwen4exp",
+ "log": "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/strata-qwen4-iq4xs.log",
+ "lib_dirs": [
+  "/mnt/nuevovol/IA Local/motores/polystrata-v0.2.20-poly.16/app/rocm/lib"
+ ],
+ "port": 8082,
+ "backend": "hip",
+ "gpu": 0,
+ "gpus_asked": true,
+ "reasoning_effort": "none"
+}

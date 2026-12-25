@@ -1,0 +1,47 @@
+[
+ {
+  "prueba": "calentar",
+  "prompt_tokens": 30,
+  "tokens": 15,
+  "s_hasta_1er_token": 23.74,
+  "lectura_tok_s": 1.3,
+  "escritura_tok_s": 5.0,
+  "texto": "¡Hola, qué tal! ¿En qué te puedo ayudar hoy?"
+ },
+ {
+  "prueba": "explicar-1",
+  "prompt_tokens": 45,
+  "tokens": 300,
+  "s_hasta_1er_token": 2.31,
+  "lectura_tok_s": 19.4,
+  "escritura_tok_s": 12.0,
+  "texto": "# ¿Qué es la fotosíntesis?\n\nLa fotosíntesis es el proceso biológico mediante el cual las plantas, las algas y algunas bacterias transforms la energía luminosa del sol en energía química utilizable, en forma de glucosa. Este proceso ocurre principalmente en los cloroplastos, orgánulos que contienen clorofila, el pigmento que da el color verde a las plantas y que Capta la luz solar.\n\nEl proceso puede resumirse en una ecuación: dióxido de carbono (CO₂) + agua (H₂O) + luz solar → glucosa (C₆H₁₂O₆) + oxígeno (O₂). Las plantas absorben el CO₂ a través de estomas en sus hojas y el agua mediante raíces. Gracias a la energía captada por la clorofila, se produce una reacción que genera azúcar (glucosa), que sirve como alimento y fuente de energía para la propia planta, y oxígeno, que se libera al ambiente como subproducto.\n\nLa fotosíntesis se divide en dos etapas: la fase luminosa o dependiente de la luz, donde se captan los fotones y se producen moléculas energéticas como ATP y NADPH; y el ciclo de Calvin, o fase independiente de la luz, donde se fija el carbono para sintetizar glucosa.\n\nEste proceso es fundamental para la vida en la Tierra, ya que"
+ },
+ {
+  "prueba": "explicar-2",
+  "prompt_tokens": 42,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.6,
+  "lectura_tok_s": 26.3,
+  "escritura_tok_s": 10.6,
+  "texto": "# ¿Cómo funciona una vacuna?\n\nImagina que tu cuerpo es como un reino que cuenta con un ejército para defenderte de invasores: los microorganismos que causan enfermedades. Cuando un virus o bacteria entra en tu organismo, tus defensas (sistema inmunológico) activan distintas células y producedores de anticuerpos para combatirlo.\n\nUna vacuna funciona como un \"entrenamiento\" para ese ejército. Se trata de una sustancia que imita al germen causante de una enfermedad, pero en una versión inofensiva, atenuada o parcialmente destruida. Al inyectarla, el cuerpo la reconoce como una amenaza y responde generando **anticuerpos**, que son proteínas diseñadas para neutralizar al enemigo, y activando **linfocitos**, las células encargadas de recordar el ataque.\n\nLo clave es que el cuerpo guarda esa información en las llamadas **células de memoria**. Así, si en el futuro el patógeno real ingresa al organismo, el sistema inmune lo detecta de inmediato y lo elimina antes de que causes síntomas graves.\n\nExisten distintos tipos de vacunas: algunas usan virus muertos o debilitados, otras fragmentos de proteínas (subunidades), y otras instrucciones genéticas como el ARNm, que le indican a tus células producir una parte del patógeno para generar respuesta inmunitaria.\n\nEn resumen, una vacuna \"educa\" a tu sistema inmunológico para que"
+ },
+ {
+  "prueba": "codigo",
+  "prompt_tokens": 46,
+  "tokens": 300,
+  "s_hasta_1er_token": 1.94,
+  "lectura_tok_s": 23.7,
+  "escritura_tok_s": 11.2,
+  "texto": "# Función para verificar si un número es primo\n\n```python\ndef es_primo(numero):\n    \"\"\"\n    Determina si un número es primo.\n    \n    Un número primo es aquel que solo es divisible entre 1 y sí mismo.\n    \n    Parámetro:\n        numero (int): El número a verificar.\n    \n    Retorna:\n        bool: True si es primo, False en caso contrario.\n    \"\"\"\n    # Un número menor a 2 no puede ser primo\n    if numero < 2:\n        return False\n\n    # Verificamos divisores desde 2 hasta la raíz cuadrada de numero\n    # (optimización: si no hay divisores hasta √n, no los habrá hasta n)\n    for i in range(2, int(numero ** 0.5) + 1):\n        if numero % i == 0:\n            return False  # Encontramos un divisor, no es primo\n\n    return True  # No se encontró divisor, es primo\n\n\n# ─── Ejemplos de uso ─────────────────────────────────────────────\n\n# Ejemplo 1: Verificar el número 7\nprint(f\"¿Es 7 primo? {es_primo(7)}\")  # Salida: True\n\n# Ejemplo 2: Verificar el número 10\nprint(f\"¿Es 10 primo? {es_primo(1"
+ },
+ {
+  "prueba": "leer-doc",
+  "prompt_tokens": 2433,
+  "tokens": 120,
+  "s_hasta_1er_token": 36.21,
+  "lectura_tok_s": 67.2,
+  "escritura_tok_s": 13.1,
+  "texto": "Este documento registra las pruebas realizadas en un PC con i5-9400 y RX 5700 XT para configurar modelos de IA locales mediante llama.cpp, migrando desde Ollama que presentaba reinicios de GPU. Se probaron varios modelos (Qwen3.5 9B, Nemotron, Qwen4 35B-A3B) con distintas configuraciones de VRAM, parches LoRA y técnicas como decodificación especulativa MTP, midiendo velocidad de lectura/generación y resolviendo problemas como desbordes de VR"
+ }
+]

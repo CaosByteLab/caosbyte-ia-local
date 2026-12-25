@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de la Serpiente</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #fff;
+        }
+        #puntuacion {
+            position: absolute;
+            top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="puntuacion">Puntuación: 0</div>
+    <canvas id="juego"></canvas>
+
+    <script>
+        const canvas = document.getElementById('juego');
+        const ctx = canvas.getContext('2d');
+        const puntuacionEl = document.getElementById('puntuacion');
+
+        // Configuración del juego
+        const TAMANO_CELDA = 20;
+        canvas.width = TAMANO_CELDA * 25; // 50x25
+        canvas.height = TAMANO_CELDA * 25;
+
+        // Estado del juego
+        let serpiente = {
+            posicion: { x: 10, y: 10 },
+            longitud: 3,
+            velocidad: 2
+        };
+
+        let comida = {
+            posicion: { x: 20, y: 20 },
+            visible: false
+        };
+
+        let puntuacion = 0;
+        let gameOver = false;
+        let actualizando = false;
+
+        // Eventos de teclado
+        document.addEventListener('keydown', (event) => {
+            if (gameOver) {
+                if (event.code === 'Space') {
+                    reiniciarJuego();
+                }
+                return;
+            }
+            if (event.code === 'Space') {
+                event.preventDefault();
+                reiniciarJuego();
+            }
+
+            let nuevaPosicion = { ...serpiente.posicion };
+            switch (event.code) {
+                case 'ArrowUp':
+                    nuevaPosicion.y--;
+                    break;
+                case 'ArrowDown':
+                    nuevaPosicion.y++;
+                    break;
+                case 'ArrowLeft':
+                    nuevaPosicion.x--;
+                    break;
+                case 'ArrowRight':
+                    nuevaPosicion.x++;
+                    break;
+            }
+
+            if (nuevaPosicion.x >= 0 && nuevaPosicion.x < canvas.width / TAMANO_CELDA &&
+                nuevaPosicion.y >= 0 && nuevaPosicion.y < canvas.height / TAMANO_CELDA) {
+                actualizando = true;
+                moverSerpiente(nuevaPosicion);
+            }
+        });
+
+        function reiniciarJuego() {
+            serpiente = {
+                posicion: { x: 10, y: 10 },
+                longitud: 3,
+                velocidad: 2
+            };
+            comida = {
+                posicion: { x: Math.floor(Math.random() * (canvas.width / TAMANO_CELDA)), y: Math.floor(Math.random() * (canvas.height / TAMANO_CELDA)) },
+                visible: false
+            };
+            puntuacion = 0;
+            gameOver = false;
+            actualizando = false;
+            puntuacionEl.textContent = `Puntuación: ${puntuacion}`;
+            dibujar();
+        }
+
+        function moverSerpiente(nuevaPosicion) {
+            if (serpiente.posicion.x === nuevaPosicion.x && serpiente.posicion.y === nuevaPosicion.y) {
+                // Si no se puede mover al mismo punto, retroceder
+                if (serpiente.posicion.x > 0) serpiente.posicion.x--;
+                else if (serpiente.posicion.x < canvas.width / TAMANO_CELDA - 1) serpiente.posicion.x++;
+                if (serpiente.posicion.y > 0) serpiente.posicion.y--;
+                else if (serpiente.posicion.y < canvas.height / TAMANO_CELDA - 1) serpiente.posicion.y++;
+            } else {
+                serpiente.posicion = nuevaPosicion;
+            }
+
+            // Actualizar la longitud de la serpiente
+            if (serpiente.posicion.x === comida.posicion.x && serpiente.posicion.y === comida.posicion.y) {
+                // Comer comida
+                puntuacion += 10;
+                puntuacionEl.textContent = `Puntuación: ${puntuacion}`;
+                if (serpiente.longitud < 10) {
+                    serpiente.longitud++;
+                }
+                // Posicion aleatoria para la comida
+                comida.posicion = {
+                    x: Math.floor(Math.random() * (canvas.width / TAMANO_CELDA)),
+                    y: Math.floor(Math.random() * (canvas.height / TAMANO_CELDA))
+                };
+                comida.visible = false;
+            }
+
+            // Verificar colisiones
+            if (serpiente.posicion.x === 0 || serpiente.posicion.x === canvas.width / TAMANO_CELDA - 1 ||
+                serpiente.posicion.y === 0 || serpiente.posicion.y === canvas.height / TAMANO_CELDA - 1) {
+                gameOver = true;
+                return;
+            }
+
+            // Verificar colisión con la serpiente misma
+            for (let i = 0; i < serpiente.longitud - 1; i++) {
+                if (serpiente.posicion.x === serpiente.posicion[i].x && serpiente.posicion.y === serpiente.posicion[i].y) {
+                    gameOver = true;
+                    return;
+                }
+            }
+
+            // Desactivar comida si no está visibilizada y no se ha colisionado
+            if (!comida.visible && !gameOver) {
+                comida.visible = false;
+            }
+
+            actualizando = false;
+        }
+
+        function dibujar() {
+            // Borrar el canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar la comida
+            if (comida.visible) {
+                ctx.fillStyle = '#ff0000';
+                ctx.fillRect(comida.posicion.x * TAMANO_CELDA, comida.posicion.y * TAMANO_CELDA, TAMANO_CELDA, TAMANO_CELDA);
+            }
+
+            // Dibujar la serpiente
+            ctx.fillStyle = '#228B22';
+            for (let i = serpiente.longitud - 1; i >= 0; i--) {
+                const x = serpiente.posicion[i].x * TAMANO_CELDA;
+                const y = serpiente.posicion[i].y * TAMANO_CELDA;
+                ctx.fillRect(x, y, TAMANO_CELDA, TAMANO_CELDA);
+            }
+
+            // Indicar si el juego terminó
+            if (gameOver) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'white';
+                ctx.font = '30px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Juego Terminado', canvas.width / 2, canvas.height / 2 - 20);
+                ctx.fillText(`Puntuación final: ${puntuacion}`, canvas.width / 2, canvas.height / 2 + 20);
+            }
+        }
+
+        // Iniciar el juego
+        reiniciarJuego();
+        dibujar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de la Serpiente</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Configuración del tablero
+        const TAMANO_CELDA = 20;
+        const TAMANO_TABLERO = canvas.width / TAMANO_CELDA;
+
+        // Estado del juego
+        let serpiente = [];
+        let comida = null;
+        let puntuacion = 0;
+        let estados = {
+            inicio: true,
+            juego: false,
+            final: false
+        };
+
+        // Función para inicializar la serpiente
+        function inicializarSerpiente() {
+            serpiente = [];
+            for (let i = 0; i < 3; i++) {
+                serpiente.push({
+                    x: i * TAMANO_CELDA,
+                    y: 0
+                });
+            }
+        }
+
+        // Función para generar posición aleatoria de la comida
+        function generarComida() {
+            let x, y;
+            do {
+                x = Math.floor(Math.random() * TAMANO_TABLERO) * TAMANO_CELDA;
+                y = Math.floor(Math.random() * TAMANO_TABLERO) * TAMANO_CELDA;
+            } while (posicionComida(x, y));
+            comida = { x, y };
+        }
+
+        // Función para verificar si una posición ya tiene serpiente o comida
+        function posicionComida(x, y) {
+            return serpiente.some(p => p.x === x && p.y === y) || comida !== null;
+        }
+
+        // Función para mover la serpiente
+        function moverSerpiente() {
+            const direccion = direccionSerpiente();
+            const ultimo = serpiente[serpiente.length - 1];
+            ultimo.x += direccion.x;
+            ultimo.y += direccion.y;
+
+            // Verificar si la serpiente se choca con la pared
+            if (ultimo.x < 0 || ultimo.x >= canvas.width || ultimo.y < 0 || ultimo.y >= canvas.height) {
+                estados.final = true;
+                estados.juego = false;
+                return;
+            }
+
+            // Verificar si la serpiente se choca consigo misma
+            if (serpiente.some(p => p.x === ultimo.x && p.y === ultimo.y)) {
+                estados.final = true;
+                estados.juego = false;
+                return;
+            }
+
+            serpiente.unshift(ultimo);
+        }
+
+        // Función para obtener la dirección del serpiente (basada en teclas)
+        function direccionSerpiente() {
+            let direccion = { x: 0, y: 0 };
+            if (direccionTecla('Arriba')) direccion.y = -TAMANO_CELDA;
+            if (direccionTecla('Abajo')) direccion.y = TAMANO_CELDA;
+            if (direccionTecla('Izquierda')) direccion.x = -TAMANO_CELDA;
+            if (direccionTecla('Derecha')) direccion.x = TAMANO_CELDA;
+            return direccion;
+        }
+
+        // Función para obtener la dirección de una tecla
+        function direccionTecla(tecla) {
+            return estados.juego && tecla === event.key;
+        }
+
+        // Función para actualizar la puntuación al comer la comida
+        function actualizarPuntuacion() {
+            if (comida !== null) {
+                puntuacion += 1;
+                // El serpiente crece al comer: añade una sección en el inicio de la serpiente
+                if (serpiente.length < TAMANO_TABLERO) {
+                    serpiente.unshift({
+                        x: serpiente[0].x,
+                        y: serpiente[0].y
+                    });
+                }
+                generarComida();
+            }
+        }
+
+        // Función para dibujar la serpiente
+        function dibujarSerpiente() {
+            serpiente.forEach((segmento, index) => {
+                if (index === 0) {
+                    ctx.fillStyle = '#00FF00'; // Cuerpo principal
+                } else {
+                    ctx.fillStyle = '#00CC00'; // Secciones más pequeñas
+                }
+                ctx.fillRect(segmento.x, segmento.y, TAMANO_CELDA - 2, TAMANO_CELDA - 2);
+            });
+        }
+
+        // Función para dibujar la comida
+        function dibujarComida() {
+            if (comida !== null) {
+                ctx.fillStyle = '#FF0000';
+                ctx.fillRect(comida.x, comida.y, TAMANO_CELDA - 2, TAMANO_CELDA - 2);
+            }
+        }
+
+        // Función para dibujar la puntuación
+        function dibujarPuntuacion() {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '20px Arial';
+            ctx.fillText(`Puntuación: ${puntuacion}`, 10, 30);
+        }
+
+        // Función para dibujar el estado del juego
+        function dibujarEstado() {
+            if (estados.inicio) {
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '30px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('¡Juego de la Serpiente!', canvas.width / 2, canvas.height / 2 - 20);
+                ctx.fillText('Presiona Espacio para empezar', canvas.width / 2, canvas.height / 2 + 20);
+            } else if (estados.final) {
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '30px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('¡Juego terminado!', canvas.width / 2, canvas.height / 2 - 20);
+                ctx.fillText(`Puntuación final: ${puntuacion}`, canvas.width / 2, canvas.height / 2 + 20);
+                ctx.fillText('Presiona Espacio para reiniciar', canvas.width / 2, canvas.height / 2 + 60);
+            }
+        }
+
+        // Función para actualizar el canvas
+        function actualizarCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (estados.juego) {
+                dibujarSerpiente();
+                dibujarComida();
+                dibujarPuntuacion();
+            }
+            dibujarEstado();
+        }
+
+        // Función para manejar las teclas del teclado
+        function manejarTeclas() {
+            if (estados.inicio && event.key === ' ') {
+                estados.inicio = false;
+                estados.juego = true;
+                inicializarSerpiente();
+                generarComida();
+            } else if (estados.final && event.key === ' ') {
+                estados.final = false;
+                estados.juego = true;
+                puntuacion = 0;
+                inicializarSerpiente();
+                generarComida();
+            }
+        }
+
+        // Eventos de teclado
+        document.addEventListener('keydown', (event) => {
+            manejarTeclas();
+        });
+
+        // Inicialización del juego
+        function iniciarJuego() {
+            actualizarCanvas();
+        }
+
+        // Llamar al inicio del juego
+        iniciarJuego();
+    </script>
+</body>
+</html>
