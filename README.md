@@ -5,6 +5,23 @@ de 2019 de 8 GB que oficialmente no soporta ROCm. Es el material del primer vide
 
 **El PC:** i5-9400 (6 núcleos) · **RX 5700 XT 8 GB** (RDNA1, gfx1010) · 32 GB DDR4-2666 · CachyOS (Linux).
 
+> **¿Primera vez aquí?** Empieza por **[docs/00 · Empieza aquí](docs/00-empieza-aqui.md)**: te dice qué leer según lo que
+> quieras hacer.
+
+## Guías
+
+| # | Guía | Para qué |
+|---|---|---|
+| 00 | [Empieza aquí](docs/00-empieza-aqui.md) | El mapa del repositorio y por dónde empezar |
+| 01 | [Conceptos](docs/01-conceptos.md) | Tokens, VRAM, cuantización, MoE, Heretic contra Unsloth, LoRA, MTP, Vulkan y ROCm, explicados sin jerga |
+| 02 | [Montar llama.cpp](docs/02-montar-llama-cpp.md) | De cero a un servidor local con varios modelos y una interfaz de chat |
+| 03 | [Un MoE de 35B en 8 GB](docs/03-moe-en-8-gb.md) | La receta con `n-cpu-moe`, lotes, ventana llena, MTP y LoRA, con los números reales |
+| 04 | [PolyStrata por ROCm en RDNA1](docs/04-polystrata-rocm-rdna1.md) | Cómo escribir el doble de rápido en una AMD "sin soporte" |
+| 05 | [Examinar un modelo](docs/05-examinar-un-modelo.md) | El examen con el que se eligió cada modelo y cómo repetirlo |
+| 06 | [Problemas y soluciones](docs/06-problemas-y-soluciones.md) | Todo lo que falló y cómo se arregló |
+| 07 | [Otras gráficas](docs/07-otras-graficas.md) | Qué cambia con otra VRAM, otra marca u otra generación |
+| 08 | [Índice de resultados](docs/08-indice-de-resultados.md) | Qué hay en cada carpeta de `resultados/` y qué archivo mirar |
+
 ## Lo más importante en una tabla
 
 | Modelo | Motor | Escribe | Lee | Contexto | Herramientas | Imágenes |
@@ -34,6 +51,7 @@ Todo con fechas, números y decisiones en [REGISTRO.md](REGISTRO.md).
 
 | Carpeta | Qué hay |
 |---|---|
+| [docs/](docs/) | Las guías (arriba) |
 | [REGISTRO.md](REGISTRO.md) | El historial completo, prueba por prueba |
 | [PROCEDIMIENTOS.md](PROCEDIMIENTOS.md) | Recetas: elegir, descargar, examinar, ajustar e integrar un modelo |
 | [examenes/](examenes/) | El examen con el que se eligió cada modelo (español, razonamiento, herramientas, visión, el juego de la serpiente…) |

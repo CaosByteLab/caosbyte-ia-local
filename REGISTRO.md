@@ -395,3 +395,10 @@ Se probó también un Qwen4 sin Heretic: `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS 
 - **VRAM:** 7,51 GiB con el escritorio ocupando 1,35 GiB por su cuenta. Está en el límite: cerrar programas que usen la GPU antes de chats largos. Sin reinicios de GPU.
 - **Copias:** `webui.db.bak-20261224b` e `internet.py.bak-20261224` (v1.1).
 - **Pendiente:** probar la ventana de aprobación en el chat real.
+
+## 2026-12-25 · Repositorio público para CaosByte
+- `herramientas/publicar-repo.py` genera una copia limpia en `~/Proyectos/caosbyte-ia-local` (144 archivos, 1 commit local, rama `main`, autor "CaosByte" con correo noreply).
+- Quita: el usuario de Linux de las rutas, claves, CLAUDE.md, copias .bak, documentación de PolyStrata/Strata, el celular (carpeta s25fe y secciones "S25/celular" del registro) y las respuestas completas a peticiones "censurables" (clave `rechazo` → aviso). Se detiene si encuentra datos personales.
+- Decisiones del usuario: solo notas de censura, sin celular, **privado primero**, subir con `gh` (github-cli del repositorio `extra`).
+- **Subido 2026-12-25:** (este repositorio) (privado, rama main).
+- Para actualizarlo: `python3 -I herramientas/publicar-repo.py`, luego `git add -A && git commit` en la copia.
