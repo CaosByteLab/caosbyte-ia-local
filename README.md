@@ -91,10 +91,7 @@ abreviadas (`~/…`). Los programas **no entienden la `~`**: la [guía 02](docs/
 
 > **Cuidado con la GPU:** haz pruebas cortas y revisa `journalctl -k | grep 'ring .* timeout'`. Este PC se colgó una vez.
 
-## Sobre la versión pública
 
-- Las respuestas completas a las peticiones "censurables" se **retiraron**. Quedan las preguntas y las notas.
-- Los modelos y los programas de terceros (llama.cpp, PolyStrata, Open WebUI) no están aquí: cada prueba dice qué versión se usó y de dónde salió.
 
 ## Licencia
 
