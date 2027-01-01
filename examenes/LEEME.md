@@ -21,6 +21,9 @@ El historial está en `../REGISTRO.md` y las recetas en `../PROCEDIMIENTOS.md`. 
 | `explicar.py` | Cómo explican (lo juzgas tú leyendo) | `python3 -I explicar.py qwen3.5-9b nemotron-e4b` |
 | `simulador-serpiente.js` | Si un juego de la serpiente arranca y responde al teclado | `node simulador-serpiente.js juego.html` |
 
+> **Límite del simulador:** dice si el juego arranca y aguanta unas teclas, no si está bien. Dio por buenos uno anotado como «no arranca» y el de Granite,
+> que se rompe al comer. Antes de contar un juego como bueno, ábrelo en el navegador y juega.
+
 ### Qué incluye `examen.py`
 1. VRAM y velocidad.
 2. Explicar la inercia en español; detecta si mezcla otros idiomas.

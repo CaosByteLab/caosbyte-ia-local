@@ -29,13 +29,13 @@ AMD no da soporte oficial a gfx1010 en sus versiones de ROCm, pero **TheRock** (
 
 **Override HSA_OVERRIDE_GFX_VERSION=10.3.0**
 - RDNA1 (gfx1010) es otra generación de ISA distinta de gfx1030. El override solo cambia la cadena de arquitectura; no añade código objeto. Funciona con variantes de RDNA2 (gfx1031/1032), no con RDNA1: "Do not expect 10.3.0 to save an RDNA 1 card" — [localaimaster](https://localaimaster.com/blog/rocm-unsupported-gpu-hsa-override)
-- Históricamente funcionaba con ROCm ≤5.2 y se rompió desde ROCm 5.3, porque el compilador emite instrucciones de RDNA2 que no existen en RDNA1 — [errorism.dev (espejo del issue de ROCm)](https://errorism.dev/issues/rocm-rocm-regression-in-rocm-53-and-newer-for-gfx1010)
+- Históricamente funcionaba con ROCm ≤5.2 y se rompió desde ROCm 5.3, porque el compilador emite instrucciones de RDNA2 que no existen en RDNA1 — errorism.dev, espejo del issue de ROCm (la página ya no abre: 31-dic-2026)
 - En el issue #2503 de Ollama, usuarios de 5700 XT dicen que el override 10.3.0 "caused my GPU to crash". Sin él, rocBLAS aborta porque no tiene TensileLibrary para gfx1010 — [ollama#2503](https://github.com/ollama/ollama/issues/2503)
 - Fuente contradictoria (poco fiable): selfhost.directory dice que con 10.3.0 llama.cpp y Ollama "run fine" en la 5700 XT — [selfhost.directory](https://selfhost.directory/models/amd)
 - ⚠ **RIESGO DE ESTABILIDAD**: el override en RDNA1 se asocia a cuelgues de GPU, relevante en un PC que ya sufrió "ring timeout". Evitarlo.
 
 **Paquetes Arch / CachyOS**
-- En el AUR existen `rocblas-gfx1010-backend`, `rocm-gfx101x-bin` (sustituye a rocblas/hipblas), `rocsparse-gfx1010` (antiguo, 5.6.1) y `python-pytorch-rocm-gfx1010`. `llama.cpp-hip` / `ggml-hip` permiten fijar `AMDGPU_TARGETS` (resumen del buscador; no comprobé si el `rocblas` oficial de Arch incluye gfx1010) — [AUR llama.cpp-hip](https://aur.archlinux.org/packages/llama.cpp-hip?O=0); [AUR python-pytorch-rocm-gfx1010](https://aur.archlinux.org/packages/python-pytorch-rocm-gfx1010); [AUR rocsparse-gfx1010](https://aur.archlinux.org/packages/rocsparse-gfx1010)
+- En el AUR existen `rocblas-gfx1010-backend`, `rocm-gfx101x-bin` (sustituye a rocblas/hipblas), `rocsparse-gfx1010` (antiguo, 5.6.1) y `python-pytorch-rocm-gfx1010`. `llama.cpp-hip` / `ggml-hip` permiten fijar `AMDGPU_TARGETS` (resumen del buscador; no comprobé si el `rocblas` oficial de Arch incluye gfx1010) — AUR llama.cpp-hip (la página ya no existe: 31-dic-2026); [AUR python-pytorch-rocm-gfx1010](https://aur.archlinux.org/packages/python-pytorch-rocm-gfx1010); [AUR rocsparse-gfx1010](https://aur.archlinux.org/packages/rocsparse-gfx1010)
 
 **Strata (Niko1221/Strata) en gfx1010 por HIP**
 - docs/OLDER_GPUS.md: RDNA1 no tiene soporte oficial y el setup no compila motores para él.

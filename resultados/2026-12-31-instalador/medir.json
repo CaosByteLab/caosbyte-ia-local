@@ -1,0 +1,49 @@
+{
+ "grafica": "AMD Radeon RX 5700 XT · 8 GB",
+ "cpu": "Intel Core i5-9400",
+ "ram": "32 GB",
+ "sistema": "CachyOS",
+ "modelo": "qwen3.5-9b",
+ "pruebas": [
+  {
+   "prueba": "calentar",
+   "leidos": 19,
+   "escritos": 11,
+   "s_primer_token": 2.32,
+   "lee": 8.2,
+   "escribe": null
+  },
+  {
+   "prueba": "explicar 1",
+   "leidos": 34,
+   "escritos": 300,
+   "s_primer_token": 0.19,
+   "lee": 177.2,
+   "escribe": 50.6
+  },
+  {
+   "prueba": "explicar 2",
+   "leidos": 31,
+   "escritos": 300,
+   "s_primer_token": 0.23,
+   "lee": 134.8,
+   "escribe": 50.1
+  },
+  {
+   "prueba": "programar",
+   "leidos": 35,
+   "escritos": 300,
+   "s_primer_token": 0.19,
+   "lee": 184.4,
+   "escribe": 51.3
+  },
+  {
+   "prueba": "leer",
+   "leidos": 1854,
+   "escritos": 96,
+   "s_primer_token": 3.51,
+   "lee": 528.4,
+   "escribe": 50.9
+  }
+ ]
+}

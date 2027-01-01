@@ -1,7 +1,7 @@
 # 07 · Si tienes otra gráfica
 
 Todo lo medido aquí es de **una** RX 5700 XT de 8 GB. Esta página dice qué se puede trasladar a otro PC y qué no.
-**Lo que no se ha medido aquí se indica como tal.**
+**Lo que no se ha medido aquí se indica como tal.** Los resultados de otras personas se juntan en [COMUNIDAD.md](../COMUNIDAD.md): manda el tuyo.
 
 ## Lo que vale para cualquier PC
 

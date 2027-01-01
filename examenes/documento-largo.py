@@ -5,7 +5,7 @@ Referencia 2026-12 (llama.cpp): Qwen4 ~3 min · Qwen3.5 9B ~50 s · Nemotron ~21
 import glob, json, os, re, sys, time, urllib.request
 M = sys.argv[1]; U = (sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8081").rstrip("/")
 N = int(sys.argv[3]) if len(sys.argv) > 3 else 70000
-vram = lambda: int(open(glob.glob("/sys/class/drm/card*/device/mem_info_vram_used")[0]).read()) / 1e9
+vram = lambda: max((int(open(x).read()) for x in glob.glob("/sys/class/drm/card*/device/mem_info_vram_used")), default=0) / 1e9   # solo AMD; si no, 0
 G = os.path.expanduser("~/Proyectos/Guias-IA/fuente/")
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", open(G + "laboratorio-ia.html").read() + open(G + "qwen4-y-entornos.html").read()))
 doc = ("DATO SECRETO: la contraseña del laboratorio es TUCÁN-47.\n\n" + (txt + " ") * 4)[:N]

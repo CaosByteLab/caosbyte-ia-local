@@ -1,9 +1,31 @@
 # IA local en una RX 5700 XT — pruebas reales (CaosByte)
 
+![La misma RX 5700 XT: 3 tokens por segundo con Ollama en Windows, 13 con llama.cpp y 29 con PolyStrata en Linux](img/de-3-a-29.svg)
+
+<!-- VIDEO: al publicarlo, poner aquí la miniatura con el enlace -->
 Todas las mediciones, exámenes y configuraciones de un mes probando modelos de IA **en casa**, en una gráfica
 de 2019 de 8 GB que oficialmente no soporta ROCm. Es el material del primer video largo del canal **CaosByte**.
 
+¿De dónde sale cada número del video? **[Del video al dato](docs/09-del-video-al-dato.md)**.
+
 **El PC:** i5-9400 (6 núcleos) · **RX 5700 XT 8 GB** (RDNA1, gfx1010) · 32 GB DDR4-2666 · CachyOS (Linux).
+
+## Pruébalo en tu PC
+
+Para **Linux de 64 bits** con una gráfica que tenga Vulkan (AMD o NVIDIA):
+
+```bash
+git clone https://github.com/CaosByteLab/caosbyte-ia-local.git
+cd caosbyte-ia-local
+./instalar.sh --simular   # mira tu PC y te enseña el plan, sin descargar nada
+./instalar.sh             # pregunta antes de seguir
+```
+
+Descarga llama.cpp y un modelo que quepa en tu gráfica (entre 3 y 7 GB), comprueba las huellas y hace una primera pregunta. Todo queda en `~/ia-local`, sin
+`sudo` y sin tocar nada más: para desinstalar, borra esa carpeta. Está probado en **un solo PC**, el de arriba de la tabla. Instala un modelo pequeño,
+no el Qwen4 de 35B del video: ese está en las guías [03](docs/03-moe-en-8-gb.md) y [04](docs/04-polystrata-rocm-rdna1.md).
+
+¿Ya tienes una IA local? Mídela con `./medir.sh` y [comparte cuánto da tu gráfica](COMUNIDAD.md).
 
 > **¿Primera vez aquí?** Empieza por **[docs/00 · Empieza aquí](docs/00-empieza-aqui.md)**: te dice qué leer según lo que
 > quieras hacer.
@@ -21,6 +43,7 @@ de 2019 de 8 GB que oficialmente no soporta ROCm. Es el material del primer vide
 | 06 | [Problemas y soluciones](docs/06-problemas-y-soluciones.md) | Todo lo que falló y cómo se arregló |
 | 07 | [Otras gráficas](docs/07-otras-graficas.md) | Qué cambia con otra VRAM, otra marca u otra generación |
 | 08 | [Índice de resultados](docs/08-indice-de-resultados.md) | Qué hay en cada carpeta de `resultados/` y qué archivo mirar |
+| 09 | [Del video al dato](docs/09-del-video-al-dato.md) | Cada cifra del video, con su minuto, su archivo y cómo repetirla |
 
 ## Lo más importante en una tabla
 
@@ -52,6 +75,7 @@ Todo con fechas, números y decisiones en [REGISTRO.md](REGISTRO.md).
 | Carpeta | Qué hay |
 |---|---|
 | [docs/](docs/) | Las guías (arriba) |
+| [COMUNIDAD.md](COMUNIDAD.md) | Cuánto da cada gráfica, y cómo enviar la tuya |
 | [REGISTRO.md](REGISTRO.md) | El historial completo, prueba por prueba |
 | [PROCEDIMIENTOS.md](PROCEDIMIENTOS.md) | Recetas: elegir, descargar, examinar, ajustar e integrar un modelo |
 | [examenes/](examenes/) | El examen con el que se eligió cada modelo (español, razonamiento, herramientas, visión, el juego de la serpiente…) |
@@ -62,8 +86,8 @@ Todo con fechas, números y decisiones en [REGISTRO.md](REGISTRO.md).
 
 ## Repetir las pruebas
 
-Las instrucciones están en [examenes/LEEME.md](examenes/LEEME.md). Las rutas están escritas para este PC
-(`~/.local/...` y un disco de datos en `/mnt/nuevovol`): cámbialas por las tuyas.
+Las instrucciones están en [examenes/LEEME.md](examenes/LEEME.md). Lo que hay en `configuracion/` es la configuración real de este PC, con rutas
+abreviadas (`~/…`). Los programas **no entienden la `~`**: la [guía 02](docs/02-montar-llama-cpp.md) trae la orden que pone las tuyas.
 
 > **Cuidado con la GPU:** haz pruebas cortas y revisa `journalctl -k | grep 'ring .* timeout'`. Este PC se colgó una vez.
 
@@ -71,3 +95,8 @@ Las instrucciones están en [examenes/LEEME.md](examenes/LEEME.md). Las rutas es
 
 - Las respuestas completas a las peticiones "censurables" se **retiraron**. Quedan las preguntas y las notas.
 - Los modelos y los programas de terceros (llama.cpp, PolyStrata, Open WebUI) no están aquí: cada prueba dice qué versión se usó y de dónde salió.
+
+## Licencia
+
+[MIT](LICENSE): puedes usar, cambiar y compartir los scripts, las guías y los datos, citando el aviso de licencia. Los modelos y programas de terceros tienen
+cada uno la suya. Las marcas son de sus dueños; este proyecto no está patrocinado.

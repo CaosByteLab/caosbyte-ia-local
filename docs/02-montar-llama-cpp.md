@@ -3,6 +3,9 @@
 Objetivo: un servidor local, en tu propio PC, que sirve varios modelos (uno a la vez) por una API compatible con OpenAI, y
 una interfaz de chat encima. En este PC: llama.cpp **b13099** con **Vulkan**, en CachyOS (Arch).
 
+> **¿Con prisa?** [`./instalar.sh`](../instalar.sh) hace los pasos 2, 3, 4 y 6 con un modelo pequeño, en una sola carpeta. Esta guía explica lo mismo paso a
+> paso y añade los servicios.
+
 > **Por qué no Ollama:** el Ollama de los repositorios leía a 6-14 tok/s y **reiniciaba la GPU** con prompts de más de ~1 000
 > tokens. El llama.cpp oficial leía a ~500 tok/s sin reinicios (ver el [REGISTRO](../REGISTRO.md), 2026-11-17).
 
@@ -40,12 +43,11 @@ Los modelos GGUF están en Hugging Face. Ponlos en un disco con espacio, porque 
 [`herramientas/descargar.py`](../herramientas/descargar.py) descarga, continúa si se corta y **verifica el sha256**:
 
 ```bash
-python3 -I herramientas/descargar.py REPO ARCHIVO CARPETA
-# luego, un enlace SIN espacios para el servidor:
-ln -sfn "/ruta/a/tu/disco/modelos/CARPETA" ~/.local/share/llama-models/CARPETA
+python3 -I herramientas/descargar.py unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q5_K_M.gguf qwen3.5-9b
 ```
 
-(La ruta de destino está fija en el script, en `/mnt/nuevovol/IA Local/modelos-llm/`. Cámbiala por la tuya.)
+Lo guarda en `~/.local/share/llama-models/qwen3.5-9b/`. Si tus modelos van en otro disco, pon `MODELOS_DIR=/ruta/a/tu/disco` delante de la orden; mejor una ruta
+sin espacios. Los archivos exactos que se usaron en el video están en la [guía 09](09-del-video-al-dato.md#los-archivos-exactos-de-los-modelos).
 
 **Por dónde empezar:** un modelo de 8-9B en **Q5_K_M** (5-7 GB) cabe entero en 8 GB de VRAM y va a ~40-58 tok/s.
 
@@ -66,14 +68,21 @@ jinja = true             ; usa la plantilla de chat del propio modelo
 reasoning = off
 
 [qwen3.5-9b]
-model = ~/.local/share/llama-models/qwen3.5-9b-heretic/qwen3.5-9b-heretic-Q5_K_M.gguf
+model = /home/TU_USUARIO/.local/share/llama-models/qwen3.5-9b/Qwen3.5-9B-Q5_K_M.gguf
 ctx-size = 32768
 temp = 0.7
 top-p = 0.8
 top-k = 20
 ```
 
-Pon la ruta completa en `model =` (aquí se abrevia con `~`). Los valores de `temp`, `top-p` y `top-k` son los que recomienda
+**La ruta de `model =` va completa.** La `~` la entiende la terminal, pero llama-server no: busca una carpeta llamada «~» y dice `failed to load`. Si quieres
+partir de la configuración completa de este repositorio, esta orden cambia cada `~/` por tu carpeta. No la ejecutes si ya tienes un `modelos.ini`, porque lo
+reemplaza:
+
+```bash
+sed "s#~/#$HOME/#g" configuracion/modelos.ini > ~/.local/share/llama-models/modelos.ini
+```
+ Los valores de `temp`, `top-p` y `top-k` son los que recomienda
 cada fabricante en la ficha del modelo.
 
 ## 5. Arrancarlo como servicio

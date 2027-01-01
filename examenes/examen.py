@@ -48,11 +48,13 @@ SNAKE = ("Crea el juego de la serpiente (snake) completo en un solo archivo HTML
 
 
 def vram():
-    return int(open(glob.glob("/sys/class/drm/card*/device/mem_info_vram_used")[0]).read()) / 1e9
+    f = glob.glob("/sys/class/drm/card*/device/mem_info_vram_used")      # solo AMD; con otra marca sale 0
+    return max((int(open(x).read()) for x in f), default=0) / 1e9
 
 
 def resets():
-    r = subprocess.run(["journalctl", "-k", "--since", "-3h", "--no-pager"], capture_output=True, text=True).stdout
+    try: r = subprocess.run(["journalctl", "-k", "--since", "-3h", "--no-pager"], capture_output=True, text=True).stdout
+    except FileNotFoundError: return 0                                    # sistemas sin systemd
     return len(re.findall(r"ring .* timeout", r))
 
 

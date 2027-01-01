@@ -56,7 +56,7 @@ específico para cada modelo. RustingStrata es una reimplementación en Rust con
   6800/6900 "aún no validadas". También Intel Arc con SYCL/oneAPI y Metal solo para GLM. AMD requiere ROCm 7.
   **No menciona RDNA1.** — [README, "What you need"](https://github.com/mw00/project-maya/blob/main/README.md#what-you-need)
 - Ejemplo de velocidad: con 3 Tesla P100, Qwen4 FITQ 4.0 bpw, decodifica a 56.3 tok/s y procesa el prompt de 8K a 219 tok/s
-  (v1.2.22). — [Issue #1826](https://github.com/mw00/project-maya/issues/1826)
+  (v1.2.22). — Issue #1826 (ya no abre: 31-dic-2026)
 
 **RustingStrata (RustingStudio/RustingStrata)**
 - Motor en Rust puro para GGUF. Unas 1 134 estrellas, 111 issues, licencia no detectada por GitHub (NOASSERTION).
@@ -70,7 +70,7 @@ específico para cada modelo. RustingStrata es una reimplementación en Rust con
 - **M-Strata (shift-f10/m-strata)**: fork multimotor construido sobre Strata. AGPL-3.0, 12 estrellas, último push el
   2026-11-14. — [Repo](https://github.com/shift-f10/m-strata)
 - **Strata-GLM / Strata-MiMo (Indras-Mirror)**: motores de un solo modelo (GLM-5.3-Flash y MiMo) para GPUs de 24 GB.
-  Strata-GLM tiene 11 estrellas y su último push fue el 2026-10-10. — [Strata-GLM](https://github.com/Indras-Mirror/Strata-GLM); [Strata-MiMo](https://github.com/Indras-Mirror/Strata-MiMo)
+  Strata-GLM tiene 11 estrellas y su último push fue el 2026-10-10. — [Strata-GLM](https://github.com/Indras-Mirror/Strata-GLM); Strata-MiMo (ya no está publicado: 31-dic-2026)
 - **TravT/desktop-strata-moe**: un despliegue casero (homelab), no un motor nuevo. — [Repo](https://github.com/TravT/desktop-strata-moe)
 - **Cintu07/strata**: otro proyecto que solo comparte el nombre. Investiga cómo ejecutar MoE desde NVMe; 0 estrellas. — [Repo](https://github.com/Cintu07/strata)
 
@@ -127,7 +127,7 @@ Vulkan de Strata en una rama ajena, pero solo se probó en RDNA2 o superior.
   No lee el formato `.strata`. En la RX 6900 XT (sin matrices cooperativas) pasan 34 de 36 pruebas; las 2 que necesitan matrix
   cores se omiten. Para los productos densos usa `v_dot2_f32_f16` mediante `VK_VALVE_shader_mixed_float_dot_product`.
   **"Not tested: ... RX 5000 and older cards"**. Es solo una propuesta y no está fusionada. — [Issue #9123](https://github.com/Niko1221/Strata/issues/9123); [Rama](https://github.com/Niko1221/Strata/compare/main...Tomte-Fan:Strata:engine/vulkan-rdna)
-- Maya: la petición de Vulkan para AMD (#1287) sigue abierta. Hoy solo ofrece HIP para AMD. — [Maya #1287](https://github.com/mw00/project-maya/issues/1287)
+- Maya: la petición de Vulkan para AMD (#1287) sigue abierta. Hoy solo ofrece HIP para AMD. — Maya #1287 (ya no abre: 31-dic-2026)
 - PolyStrata: no tiene issues de Vulkan; para Intel usa SYCL (#398). — [#398](https://github.com/simplexai-labs/PolyStrata/issues/398)
 
 ### Inferences

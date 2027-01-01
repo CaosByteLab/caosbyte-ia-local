@@ -5,7 +5,7 @@ Cómo se llegó a Qwen4 35B-A3B a ~15 tok/s con llama.cpp en la RX 5700 XT. Si n
 
 ## La idea
 
-Un MoE de 35B ocupa ~15 GB en IQ3_XXS: no cabe en 8 GB. Pero en cada token solo trabajan ~3B. Así que se reparte:
+Un MoE de 35B ocupa ~15 GB de memoria en IQ3_XXS: no cabe en 8 GB. Pero en cada token solo trabajan ~3B. Así que se reparte:
 
 - **En la GPU:** las partes que trabajan siempre (atención, capas comunes) y algunos expertos.
 - **En la RAM:** el resto de los expertos. La CPU calcula los que tocan en cada token.
@@ -15,7 +15,14 @@ expertos en la GPU solo sube de 12 a 14 tok/s.
 
 ## Receta paso a paso
 
-Requisitos: el archivo del modelo menos ~1 GB de margen tiene que caber en la RAM libre (aquí ~24 GB de 32).
+Requisitos: ~24 GB de RAM libre de 32 y **26 GB de disco**, mejor un SSD. El archivo de Qwen4 pesa 25,9 GB, más que los ~15 GB que trabajan en memoria,
+porque trae una tabla grande que se va leyendo del disco por partes. Descárgalo así:
+
+```bash
+python3 -I herramientas/descargar.py synthetic0x/Qwen4-35B-A3B-Heretic-GGUF Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf qwen4-35b-a3b-heretic
+```
+
+(Es la versión usada aquí, con los rechazos quitados. La oficial está en [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF).)
 
 **1. Empieza con todos los expertos en la RAM.** `n-cpu-moe` es el número de capas que dejan sus expertos en la CPU. Qwen4
 tiene 40 capas:

@@ -35,7 +35,8 @@ verificado aquí.** Con IQ4_XS, en este PC no leyó más rápido (64 tok/s).
    - `repo/terminal/.venv`: `python -m venv .venv` y `pip install --only-binary=:all: -r requirements.txt`;
    - `packs/<modelo>/tokenizer`: se genera desde el GGUF con `.venv/bin/python tools/strata_tokenizer.py --gguf M.gguf --out packs/<modelo>`.
 3. **Configuración del servidor:** [`configuracion/polystrata/strata-qwen4-rapido.json`](../configuracion/polystrata/strata-qwen4-rapido.json).
-   En tu copia escribe las rutas completas (aquí aparecen abreviadas con `~`).
+   PolyStrata no entiende la `~`; esta orden pone tus rutas completas:
+   `sed "s#~/#$HOME/#g" configuracion/polystrata/strata-qwen4-rapido.json > ~/.local/polystrata/strata-qwen4-rapido.json`
 4. **Servicio:** [`configuracion/servicios/polystrata.service`](../configuracion/servicios/polystrata.service). Lanza
    `serve/server.py --engine strata --config … --port 8083`, con una API compatible con OpenAI.
 
@@ -47,6 +48,8 @@ verificado aquí.** Con IQ4_XS, en este PC no leyó más rápido (64 tok/s).
 | `--threads 6 --kv q8_0 --kv-whole --max-context 32768` | Los 6 núcleos del i5, la caché del contexto comprimida y una ventana de 32k |
 | `"reasoning_effort": "none"` | **Sin esto devolvía respuestas vacías:** Qwen4 se gastaba todos los tokens "pensando" |
 | `"idle_unload_s": 900` | Libera la VRAM tras 15 min sin uso |
+
+Para medirlo: `./medir.sh --url http://127.0.0.1:8083`.
 
 Las 1-2 primeras peticiones tras arrancar tardan 15-35 s mientras se llena la caché de expertos. Después va rápido.
 

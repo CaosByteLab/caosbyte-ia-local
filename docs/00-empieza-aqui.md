@@ -9,10 +9,12 @@ persona, se indica.
 | Si quieres… | Lee esto, en orden |
 |---|---|
 | **Entender de qué va** (vienes del video) | [01 · Conceptos](01-conceptos.md) → la tabla del [README](../README.md) → [08 · Índice de resultados](08-indice-de-resultados.md) |
+| **Probar una IA en tu PC cuanto antes** | [`./instalar.sh`](../instalar.sh): un modelo pequeño, en una sola carpeta. Después, [01 · Conceptos](01-conceptos.md) |
+| **Comprobar un número del video** | [09 · Del video al dato](09-del-video-al-dato.md) |
 | **Montar lo mismo en tu PC** | [01 · Conceptos](01-conceptos.md) → [02 · Montar llama.cpp](02-montar-llama-cpp.md) → [03 · Un MoE en 8 GB](03-moe-en-8-gb.md) → [06 · Problemas](06-problemas-y-soluciones.md) |
 | **Exprimir una AMD antigua (RDNA1)** | [03 · Un MoE en 8 GB](03-moe-en-8-gb.md) → [04 · PolyStrata por ROCm](04-polystrata-rocm-rdna1.md) |
 | **Comparar modelos tú mismo** | [05 · Examinar un modelo](05-examinar-un-modelo.md) → [`examenes/`](../examenes/) |
-| **Tienes otra gráfica** | [07 · Otras gráficas](07-otras-graficas.md) |
+| **Tienes otra gráfica** | [07 · Otras gráficas](07-otras-graficas.md) → [cuánto da cada una](../COMUNIDAD.md) |
 | **Ver los datos crudos** | [08 · Índice de resultados](08-indice-de-resultados.md) → [REGISTRO.md](../REGISTRO.md) |
 
 ## Cómo leer este repositorio
@@ -24,7 +26,7 @@ persona, se indica.
 - **`resultados/AAAA-MM-DD-…/`** guarda los archivos de cada prueba: JSON con las respuestas, los juegos HTML que escribieron
   los modelos y logs de la VRAM.
 - **`configuracion/`** es la configuración real que funciona hoy. Las rutas son de este PC (`~/.local/…` y un disco de datos en
-  `/mnt/nuevovol/IA Local/`): cámbialas por las tuyas.
+  `/mnt/nuevovol/IA Local/`): cámbialas por las tuyas, completas y sin `~` ([cómo](02-montar-llama-cpp.md#4-configurar-los-modelos-modelosini)).
 
 ## Tres reglas que se aprendieron por las malas
 

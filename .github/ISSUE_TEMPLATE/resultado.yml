@@ -1,0 +1,33 @@
+name: Mi gráfica da…
+description: Comparte la velocidad de tu PC con IA local
+title: "[Resultado] "
+body:
+  - type: markdown
+    attributes:
+      value: Gracias por medir. Lo que escribas aquí es público y sale con tu cuenta de GitHub.
+  - type: textarea
+    id: fila
+    attributes:
+      label: La fila de medir.sh
+      description: Ejecuta ./medir.sh y pega las tres líneas de la tabla.
+    validations:
+      required: true
+  - type: input
+    id: programa
+    attributes:
+      label: Programa y versión
+      placeholder: llama.cpp b13099 (Vulkan)
+    validations:
+      required: true
+  - type: input
+    id: archivo
+    attributes:
+      label: Archivo del modelo
+      placeholder: Qwen3.5-9B-Q4_K_M.gguf
+    validations:
+      required: true
+  - type: textarea
+    id: ajustes
+    attributes:
+      label: Ajustes o detalles (opcional)
+      description: Contexto, n-cpu-moe, algo que fallara, algo que tuvieras abierto…

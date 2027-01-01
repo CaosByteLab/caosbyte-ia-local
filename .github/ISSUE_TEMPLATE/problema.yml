@@ -1,0 +1,25 @@
+name: Algo no me funciona
+description: Un fallo del instalador, de un script o de una guía
+title: "[Problema] "
+body:
+  - type: input
+    id: que
+    attributes:
+      label: ¿Qué guía u orden estabas siguiendo?
+      placeholder: ./instalar.sh
+    validations:
+      required: true
+  - type: textarea
+    id: paso
+    attributes:
+      label: ¿Qué salió?
+      description: Pega el mensaje completo. Antes, quita tu usuario de Linux de las rutas si no quieres que se vea.
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Gráfica, RAM y sistema
+      placeholder: RX 5600 XT de 6 GB, 16 GB, Ubuntu 26.04
+    validations:
+      required: true
